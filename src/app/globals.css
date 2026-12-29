@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f4f7f6;
+  --ink: #12312c;
+  --muted: #4d6762;
+  --brand: #0f6e62;
+  --brand-dark: #0b4f47;
+  --card: #ffffff;
+  --line: #d7e3e0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+a { color: inherit; }
