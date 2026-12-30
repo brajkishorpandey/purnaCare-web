@@ -1,0 +1,355 @@
+{
+  "meta": {
+    "localeCode": "de",
+    "htmlLang": "de",
+    "hreflang": "de",
+    "dir": "ltr",
+    "nativeName": "Deutsch",
+    "englishName": "German",
+    "countryName": "Deutschland",
+    "siteTitle": "PurnaCare — Vertrauenswürdiges Globales Gesundheits- & Behandlungsnetzwerk",
+    "siteTagline": "Globales Netzwerk für Medizin & Genesung",
+    "announcement": "Verbinden Sie sich mit Ärzten, Kliniken & Familien in 250 Ländern — 100 % Kostenlos · 0 % Provision · 2FA-geschützt."
+  },
+  "banner": {
+    "suggestionTemplate": "Es sieht so aus, als würden Sie Deutsch bevorzugen. Zu {language} wechseln?",
+    "switchYes": "Ja, zu {language} wechseln",
+    "stayCurrent": "Bei {current} bleiben"
+  },
+  "nav": {
+    "home": "Startseite",
+    "findCare": "Versorgung finden",
+    "treatmentInIndia": "Behandlung in Indien",
+    "services": "Pflege & Leistungen",
+    "allServices": "Alle Gesundheitsleistungen",
+    "communityRoles": "Community-Rollen",
+    "about": "Über uns",
+    "howItWorks": "So funktioniert's",
+    "faq": "FAQ",
+    "safety": "Sicherheits- & Prüfleitfaden",
+    "contact": "Kontakt",
+    "privacy": "Datenschutz",
+    "terms": "Nutzungsbedingungen",
+    "signIn": "Anmelden",
+    "joinFree": "Kostenlos registrieren",
+    "dashboard": "Übersicht",
+    "profile": "Profil",
+    "signOut": "Abmelden",
+    "languageLabel": "Sprache",
+    "footerPlatform": "Plattform",
+    "footerCare": "Versorgung & Behandlung in Indien",
+    "footerTrust": "Vertrauen & Zugang",
+    "emergencyDisclaimer": "Medizinisches Informationsverzeichnis — kein Notfalldienst. Wählen Sie bei medizinischen Notfällen sofort Ihre örtliche Notrufnummer."
+  },
+  "roles": {
+    "PATIENT": "Patient / Familie",
+    "HOSPITAL": "Krankenhaus / Klinik",
+    "DOCTOR": "Arzt / Facharzt",
+    "NURSE": "Examinierte Pflegefachkraft",
+    "CAREGIVER": "Alltags- & Seniorenbetreuer",
+    "PHYSIOTHERAPIST": "Physiotherapeut",
+    "MEDICAL_TOURISM_FACILITATOR": "Koordinator für Internationale Patienten",
+    "TRAVEL_AGENCY": "Medizinischer Reiseservice",
+    "HOTEL": "Genesungshotel / Apartment",
+    "AMBULANCE": "Krankentransport / Ambulanz",
+    "VOLUNTEER": "Gesundheits-Ehrenamtliche"
+  },
+  "home": {
+    "badge": "100 % Kostenlose Gesundheits-Community · Keine Provisionen",
+    "eyebrow": "VERTRAUENSWÜRDIGES INTERNATIONALES GESUNDHEITSNETZWERK",
+    "headline": "Direkter Kontakt zu erfahrenen Fachärzten, Kliniken, Pflegekräften und Reha-Partnern weltweit.",
+    "subheadline": "Finden Sie Spezialisten in 250 Ländern, planen Sie Behandlungen und Nachsorge in Indien oder weltweit und behalten Sie volle Kontrolle über Ihre Kontaktdaten.",
+    "primaryCta": "Kostenloses Konto erstellen",
+    "secondaryCta": "Behandlung in Indien entdecken",
+    "trustFree": "Dauerhaft 100 % Kostenlos",
+    "trustPrivacy": "Maskierte Telefonnummer",
+    "trust2fa": "2-Faktor E-Mail-OTP Schutz",
+    "photoCaption": "Aktiv in 250 Ländern & 11 Gesundheitsrollen",
+    "zeroCommission": "0 % Provisions-Netzwerk",
+    "searchTitle": "Globales Gesundheitsverzeichnis",
+    "countriesLabel": "Länder",
+    "citiesLabel": "Städte",
+    "allRoles": "Alle Medizin- & Nachsorge-Rollen",
+    "searchPlaceholder": "Fachgebiet, Arzt, Klinik oder Stadt (z. B. Cardiology, New Delhi, Bengaluru)…",
+    "searchBtn": "Versorgung suchen",
+    "popularLabel": "Beliebte Suchen:",
+    "hubsLabel": "Aktive Gesundheitszentren:",
+    "featuredEyebrow": "GLOBALES VERSORGUNGSNETZWERK",
+    "featuredHeading": "Fachärzte, Schwerpunktkliniken & internationale Koordinatoren",
+    "featuredSubheading": "Transparente Fachgebiete, Berufserfahrung und echte Patientenbewertungen auf einen Blick.",
+    "exploreAllBtn": "Alle Profile ansehen",
+    "listProfileBtn": "Eigenes Profil kostenlos eintragen",
+    "featuredBadge": "Empfohlen",
+    "adminCheckedBadge": "Selbstangabe · Admin-geprüft",
+    "selfDeclaredBadge": "Selbstangabe",
+    "viewBtn": "Profil ansehen",
+    "yrsExp": "J. Erf.",
+    "newBadge": "Neu",
+    "storiesEyebrow": "ERFAHRUNGEN AUS DER COMMUNITY",
+    "storiesHeading": "Echte Rückmeldungen von Familien & internationalen Patienten",
+    "joinBannerBadge": "Offenes Globales Gesundheitsnetzwerk",
+    "joinBannerHeading": "Kostenlos bei PurnaCare starten — für Patienten und Gesundheitsberufe",
+    "joinBannerSubheading": "Keine bezahlten Rankings, keine Vermittlungsgebühren und voller Datenschutz für Ihre Rufnummer mit E-Mail-OTP-Sicherheit.",
+    "joinPatientBtn": "Als Patient oder Familie registrieren (Kostenlos)",
+    "joinProviderBtn": "Als Arzt, Pflegekraft oder Klinik beitreten"
+  },
+  "directory": {
+    "title": "Globales Verzeichnis für Medizin & Nachsorge",
+    "subtitle": "Suchen Sie Fachärzte, akkreditierte Krankenhäuser, Pflegefachkräfte, Physiotherapeuten und Koordinatoren nach Stadt, Fachrichtung, Erfahrung und Bewertung.",
+    "searchResultsFor": "Ergebnisse im Gesundheitsverzeichnis für „{query}“",
+    "searchPlaceholder": "Stadt, Klinik, Facharzt oder Fachgebiet eingeben (z. B. New Delhi, Cardiology)…",
+    "searchBtn": "Suchen",
+    "clearFilters": "Filter zurücksetzen",
+    "allRoles": "Alle Rollen",
+    "countryLabel": "Land",
+    "stateLabel": "Bundesland / Region",
+    "districtLabel": "Bezirk",
+    "cityLabel": "Stadt",
+    "experienceLabel": "Erfahrung",
+    "anyExperience": "Beliebige Erfahrung",
+    "ratingLabel": "Mindestbewertung",
+    "anyRating": "Alle Bewertungen",
+    "sortLabel": "Sortierung",
+    "sortFeatured": "Empfohlen & Beste Bewertung",
+    "sortRating": "Beste Bewertung",
+    "sortExperience": "Meiste Erfahrung",
+    "sortNewest": "Neueste Profile",
+    "profilesFound": "{count} Gesundheitsprofile gefunden",
+    "signInForFull": "Anmelden für vollständiges Profil →",
+    "viewFullProfile": "Vollständiges Profil →",
+    "translateTo": "Auf {language} übersetzen",
+    "translating": "Profil wird übersetzt…",
+    "showOriginal": "Original anzeigen ({language})",
+    "translatedBadge": "Übersetzt auf {language}",
+    "cachedBadge": "Sofort-Übersetzung aus Cache",
+    "originalLanguageNote": "Profil verfasst auf {language}",
+    "loginGateTitle": "Melden Sie sich an, um alle Qualifikationen, geschützte Kontakte und Bewertungen zu sehen",
+    "loginGateSubtitle": "Die kostenlose Anmeldung schützt Kontaktdaten und schaltet Direktanfragen sowie Merklisten frei.",
+    "reviewsTitle": "Patienten- & Community-Bewertungen",
+    "sendEnquiryBtn": "Direkte Anfrage senden",
+    "saveShortlist": "Auf Merkliste speichern",
+    "savedShortlist": "Auf Merkliste gespeichert",
+    "keywordLabel": "Stichwort / Name / Fachgebiet",
+    "keywordPlaceholder": "z. B. Kardiologie, Prakriya Hospital, Neu-Delhi, kostenlose Beratung…",
+    "roleFilterLabel": "Rolle / Beruf",
+    "allActiveRoles": "Alle aktiven Rollen",
+    "exp0_2": "0 – 2 Jahre",
+    "exp3_5": "3 – 5 Jahre",
+    "exp6_10": "6 – 10 Jahre",
+    "exp10Plus": "10+ Jahre",
+    "stars4Plus": "4+ Sterne",
+    "stars3Plus": "3+ Sterne",
+    "stars2Plus": "2+ Sterne",
+    "stars1Plus": "1+ Stern",
+    "anyCountry": "Alle Länder",
+    "anyState": "Alle Bundesländer / Regionen",
+    "anyDistrict": "Alle Bezirke",
+    "anyCity": "Alle Städte",
+    "selectCountryFirst": "Zuerst Land wählen",
+    "selectStateFirst": "Zuerst Bundesland wählen",
+    "customCityPlaceholder": "Oder eigene Stadt / Ort eingeben…",
+    "typeToSearch": "Zum Suchen tippen…",
+    "noMatches": "Keine Treffer",
+    "otherOption": "Andere",
+    "noProfilesTitle": "Keine passenden Profile gefunden",
+    "noProfilesSubtitle": "Bitte erweitern Sie Ihre Filter für Ort, Rolle, Erfahrung oder Bewertung.",
+    "yrsExperienceCard": "{years}+ Jahre Erfahrung",
+    "prevPage": "← Zurück",
+    "nextPage": "Weiter →",
+    "pageOf": "Seite {page} von {total}",
+    "loginRequiredSearchTitle": "Anmeldung für die Verzeichnissuche erforderlich",
+    "loginRequiredSearchSub": "Die Verzeichnissuche ist derzeit verifizierten Mitgliedern vorbehalten.",
+    "cmsMatchesTitle": "Leitfäden & Seiten passend zu „{query}“",
+    "cmsMatchesSubtitle": "Dynamische Artikel und Krankenhaustabellen aus der PurnaCare-CMS-Datenbank",
+    "openSectionBtn": "Abschnitt öffnen →"
+  },
+  "treatmentIndia": {
+    "metaTitle": "Behandlung in Indien — Akkreditierte Kliniken, Fachärzte & Ganzheitliche Nachsorge",
+    "metaDescription": "Nahtlose medizinische Behandlung und Genesungsbetreuung in Indien: kostenlose oder prioritäre Befundprüfung, offizielle Medical-Visa-Einladung, vergünstigte Flüge, geprüfte Unterkünfte und bewertete Pflege.",
+    "hero": {
+      "badge": "Ganzheitliche Betreuung Internationaler Patienten · Keine Plattformgebühren",
+      "eyebrow": "MEDIZINISCHE BEHANDLUNG & GENESUNG IN INDIEN",
+      "headline": "Erstklassige medizinische Versorgung in Indien — begleitet von der Zweitmeinung bis zur sicheren Genesung.",
+      "subheadline": "Direkter Kontakt zu Indiens führenden JCI/NABH-Kliniken und international ausgebildeten Spezialisten — inklusive Befundprüfung, offizieller Visumeinladung, barrierefreier Unterkunft und geprüfter Nachsorgepflege.",
+      "uploadCta": "Befunde zur kostenlosen Prüfung senden",
+      "findSpecialistCta": "Facharzt in Indien finden",
+      "stats": [
+        {
+          "value": "60–80 %",
+          "label": "Kostenersparnis gegenüber westlichen Privatkliniken"
+        },
+        {
+          "value": "0 Tage",
+          "label": "Wartezeit für Diagnostik & Fachoperationen"
+        },
+        {
+          "value": "JCI / NABH",
+          "label": "International akkreditierte Spitzenkliniken"
+        },
+        {
+          "value": "6 Schritte",
+          "label": "Geführter Ablauf von Konsil bis Nachsorge"
+        }
+      ]
+    },
+    "whyIndia": {
+      "eyebrow": "WARUM PATIENTEN EINE BEHANDLUNG IN INDIEN WÄHLEN",
+      "heading": "Spitzenmedizin kombiniert mit transparenter, persönlicher Nachsorge",
+      "subheading": "Patienten aus über 120 Ländern reisen jährlich nach Neu-Delhi, Bengaluru, Chennai, Mumbai, Hyderabad, Kochi und Chandigarh.",
+      "items": [
+        {
+          "title": "International Akkreditierte Kliniken",
+          "description": "JCI- und NABH-zertifizierte Zentren mit OP-Robotik, Hybrid-Herzkatheterlaboren, Protonentherapie und internationalen Patientenbüros."
+        },
+        {
+          "title": "International Ausgebildete Chefärzte",
+          "description": "Erfahrene Spezialisten mit Weiterbildung in Großbritannien, den USA, Deutschland und Singapur für Kardiologie, Orthopädie, Onkologie, Neurochirurgie und Transplantationen."
+        },
+        {
+          "title": "Keine Wartelisten",
+          "description": "Sofortige Terminvergabe für Bildgebung und Eingriffe innerhalb weniger Tage statt monatelanger Wartezeiten."
+        },
+        {
+          "title": "Transparente & Bezahlbare Behandlungskosten",
+          "description": "Schriftliche Kostenvoranschläge vor Abreise — meist 60 bis 80 % günstiger, ohne Plattformaufschläge."
+        },
+        {
+          "title": "Individuelle Postoperative Pflege",
+          "description": "Qualifizierte Intensiv-Pflegekräfte, Physiotherapeuten und Betreuer begleiten Ihre Erholung bis zur Rückreise."
+        }
+      ]
+    },
+    "consultationGuide": {
+      "eyebrow": "SCHRITT 1 IM DETAIL · KONSULTATIONSOPTIONEN",
+      "heading": "Kostenlose vs. Prioritäre Bezahlte Video-Konsultationen & Befundprüfungen",
+      "subheading": "Reichen Sie vorhandene Arztbriefe für eine kostenfreie Ersteinschätzung ein oder buchen Sie eine ausführliche kostenpflichtige Facharzt-Zweitmeinung.",
+      "filterAll": "Alle Optionen",
+      "filterFree": "Kostenlose Ersteinschätzung",
+      "filterPaid": "Prioritäre Facharzt-Zweitmeinung",
+      "colService": "Konsultationsweg",
+      "colTier": "Gebührenmodell",
+      "colTurnaround": "Antwortzeit",
+      "colIncludes": "Enthaltene Leistungen",
+      "colBestFor": "Empfohlen Für",
+      "freeBadge": "KOSTENLOS",
+      "paidBadge": "DIREKTZAHLUNG KLINIK / ARZT",
+      "options": [
+        {
+          "kind": "free",
+          "service": "Kostenlose Erstprüfung Medizinischer Befunde",
+          "tier": "Kostenlos (0 $)",
+          "turnaround": "24 – 48 Stunden",
+          "includes": "Medizinische Machbarkeitsprüfung, vorläufiger Behandlungsplan, geschätzte Klinikaufenthaltsdauer und Kostenrahmen.",
+          "bestFor": "Klinikvergleich und transparente Budgetplanung."
+        },
+        {
+          "kind": "paid",
+          "service": "Prioritäre Schriftliche Facharzt-Zweitmeinung",
+          "tier": "Kostenpflichtig (ca. 40 $ – 120 $)",
+          "turnaround": "Am selben Tag / unter 24 Std.",
+          "includes": "Detaillierte Auswertung von MRT/CT/Angiographie/Biopsie durch einen benannten Chefarzt inklusive Therapiealternativen.",
+          "bestFor": "Komplexe kardiologische, onkologische, orthopädische oder neurochirurgische Fälle."
+        },
+        {
+          "kind": "free",
+          "service": "Einführendes Video-Gespräch mit Patientenbüro",
+          "tier": "Kostenlos (0 $)",
+          "turnaround": "Innerhalb von 24 Stunden",
+          "includes": "15-minütiges Videogespräch zu Ablauf, Dolmetscherservice, Begleitperson und Visumunterlagen.",
+          "bestFor": "Erstinformation für internationale Patienten und Angehörige."
+        },
+        {
+          "kind": "paid",
+          "service": "Persönliche 1:1 Video-Sprechstunde mit dem Spezialisten",
+          "tier": "Kostenpflichtig (ca. 30 $ – 100 $)",
+          "turnaround": "Priorisierter Wunschtermin",
+          "includes": "30-minütiges Live-Videokonsil direkt mit dem behandelnden Chirurgen/Facharzt, Fragerunde mit Angehörigen und Kurzbericht.",
+          "bestFor": "Persönliches Kennenlernen des Operateurs vor Reiseantritt."
+        }
+      ]
+    },
+    "journey": {
+      "eyebrow": "DER 6-SCHRITTE-PATIENTENWEG",
+      "heading": "Ihr strukturierter Behandlungs- und Genesungsweg in Indien",
+      "subheading": "Von der ersten Befundprüfung zu Hause bis zur sicheren Nachsorge klar organisiert.",
+      "steps": [
+        {
+          "number": "01",
+          "title": "Arzt- & Krankenhaus-Konsultation",
+          "description": "Direkter Austausch mit Top-Spezialisten: Wählen Sie zwischen kostenloser Befund-Ersteinschätzung oder prioritärer kostenpflichtiger Video-Zweitmeinung."
+        },
+        {
+          "number": "02",
+          "title": "Offizielle Einladung für das Medizinische Visum",
+          "description": "Nach Auswahl des Behandlungsplans stellt das Krankenhaus das offizielle Medical-Visa-Einladungsschreiben (MED / MED-X) für Patient und Begleitperson aus."
+        },
+        {
+          "number": "03",
+          "title": "Vergünstigte Internationale Flüge & Transfer",
+          "description": "Buchen Sie internationale Flüge über spezialisierte medizinische Reisedesks zu günstigeren Konditionen als auf regulären Reiseportalen — inkl. Umbuchungsflexibilität und Rollstuhlservice."
+        },
+        {
+          "number": "04",
+          "title": "Geprüfte Hotels & Genesungs-Apartments",
+          "description": "Vertrauenswürdige Unterkunftspartner vermitteln ruhige, barrierefreie Hotels oder Serviced Apartments in unmittelbarer Kliniknähe."
+        },
+        {
+          "number": "05",
+          "title": "Bewertete Postoperative Pflegekräfte",
+          "description": "Engagieren Sie examinierte Pflegefachkräfte, Physiotherapeuten und Betreuer vor Ort — transparent mit Bewertungen, Erfahrungsberichten und Verfügbarkeit."
+        },
+        {
+          "number": "06",
+          "title": "Indien Entdecken (Optionale Wellness- & Erholungsreise)",
+          "description": "Sobald Ihr behandelnder Arzt nach erfolgreicher Genesung grünes Licht gibt, unterstützen geprüfte lokale Koordinatoren bei sicheren Wellness- und Kulturausflügen."
+        }
+      ]
+    },
+    "cta": {
+      "eyebrow": "STARTEN SIE IHRE BEHANDLUNGSPLANUNG",
+      "heading": "Bereit für eine kostenlose Befundprüfung oder Facharztsuche?",
+      "subheading": "Erstellen Sie Ihr kostenloses Patientenkonto, um Befunde sicher einzureichen, oder durchsuchen Sie direkt unser Facharztverzeichnis.",
+      "uploadReportsBtn": "Befunde zur kostenlosen Prüfung einreichen",
+      "findSpecialistBtn": "Spezialisten in Indien suchen",
+      "safetyNote": "PurnaCare erhebt keinerlei Vermittlungsprovisionen. Reisen nach der Behandlung erfolgen ausschließlich nach ärztlicher Freigabe."
+    }
+  },
+  "cms": {
+    "about": {
+      "headline": "Eine offene, vertrauenswürdige globale Gesundheitsgemeinschaft.",
+      "subheadline": "PurnaCare vernetzt Patienten, Ärzte, Kliniken und Pflegekräfte in 250 Ländern ohne Paywalls."
+    },
+    "services": {
+      "headline": "Klinische Fachbehandlung, häusliche Pflege & internationale Genesungsbegleitung.",
+      "subheadline": "Transparente Gesundheitsleistungen und optionale Richtpreise."
+    },
+    "roles": {
+      "headline": "11 spezialisierte Rollen im Gesundheits- und Nachsorgenetzwerk.",
+      "subheadline": "Kostenlose Registrierung mit maßgeschneiderten Profilfeldern."
+    },
+    "howItWorks": {
+      "headline": "Von der kostenlosen Registrierung zum direkten Fachkontakt.",
+      "subheadline": "Konto anlegen, E-Mail bestätigen, mit 2FA-OTP anmelden und mehrstufiges Profil ausfüllen."
+    },
+    "faq": {
+      "headline": "Häufig gestellte Fragen",
+      "subheadline": "Antworten zu Kostenfreiheit, Datenschutz, Behandlung in Indien und 2FA-Sicherheit."
+    },
+    "safety": {
+      "headline": "Sicherheits- & Qualifikationsprüfungs-Leitfaden",
+      "subheadline": "Sechs wichtige Prüfschritte vor der Beauftragung medizinischer oder pflegerischer Unterstützung."
+    },
+    "contact": {
+      "headline": "Kontakt zum PurnaCare Community-Team",
+      "subheadline": "Fragen zur Registrierung oder Behandlung in Indien? Wir helfen gerne."
+    },
+    "privacy": {
+      "headline": "Datenschutzhinweise",
+      "subheadline": "Rufnummern-Maskierung als Standard und Schutz durch 2-Stufen-E-Mail-OTP."
+    },
+    "terms": {
+      "headline": "Nutzungsbedingungen",
+      "subheadline": "Community-Regeln, ehrliche Qualifikationsangaben und Notfallhinweise."
+    }
+  }
+}

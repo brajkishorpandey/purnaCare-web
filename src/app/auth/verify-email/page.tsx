@@ -3,7 +3,6 @@
 import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { SiteHeader } from '@/components/SiteHeader';
 import { api } from '@/lib/api';
 
 function VerifyEmailContent() {
@@ -40,8 +39,7 @@ function VerifyEmailContent() {
 
 export default function VerifyEmailPage() {
   return (
-    <main>
-      <SiteHeader />
+    <main className="px-4 pb-16">
       <Suspense>
         <VerifyEmailContent />
       </Suspense>

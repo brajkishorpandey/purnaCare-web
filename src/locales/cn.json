@@ -1,0 +1,355 @@
+{
+  "meta": {
+    "localeCode": "cn",
+    "htmlLang": "zh-CN",
+    "hreflang": "zh-CN",
+    "dir": "ltr",
+    "nativeName": "简体中文",
+    "englishName": "Chinese",
+    "countryName": "China",
+    "siteTitle": "PurnaCare — 值得信赖的全球医疗健康与国际就医康复社区",
+    "siteTagline": "全球医疗与康复协作网络",
+    "announcement": "连接全球 250 个国家和地区的医生、医院与家庭 — 永久 100% 免费 · 零佣金 · 双重邮箱验证码保护。"
+  },
+  "banner": {
+    "suggestionTemplate": "检测到您可能位于中国或偏好中文。是否切换至中文页面？",
+    "switchYes": "是，切换至中文 (简体中文)",
+    "stayCurrent": "继续使用 {current}"
+  },
+  "nav": {
+    "home": "首页",
+    "findCare": "查找医疗服务",
+    "treatmentInIndia": "赴印就医服务",
+    "services": "医疗与护理服务",
+    "allServices": "全部医疗护理服务",
+    "communityRoles": "社区角色分类",
+    "about": "关于我们",
+    "howItWorks": "使用指南",
+    "faq": "常见问题",
+    "safety": "安全与资质核验指南",
+    "contact": "联系我们",
+    "privacy": "隐私声明",
+    "terms": "使用条款",
+    "signIn": "登录",
+    "joinFree": "免费注册",
+    "dashboard": "控制台",
+    "profile": "个人资料",
+    "signOut": "退出登录",
+    "languageLabel": "语言",
+    "footerPlatform": "平台导航",
+    "footerCare": "医疗与赴印治疗",
+    "footerTrust": "安全与账户",
+    "emergencyDisclaimer": "本平台为医疗健康信息名录，不提供急救派遣服务。如遇紧急医疗状况，请立即拨打当地急救电话。"
+  },
+  "roles": {
+    "PATIENT": "患者 / 家属",
+    "HOSPITAL": "医院 / 专科诊所",
+    "DOCTOR": "医生 / 专科专家",
+    "NURSE": "注册护士",
+    "CAREGIVER": "居家照护师",
+    "PHYSIOTHERAPIST": "康复物理治疗师",
+    "MEDICAL_TOURISM_FACILITATOR": "国际医疗协调员",
+    "TRAVEL_AGENCY": "国际医疗出行专席",
+    "HOTEL": "康复酒店 / 公寓",
+    "AMBULANCE": "医疗转运 / 救护车",
+    "VOLUNTEER": "医疗志愿者"
+  },
+  "home": {
+    "badge": "100% 永久免费医疗健康社区 · 零中介佣金",
+    "eyebrow": "值得信赖的国际医疗协作网络",
+    "headline": "直接联系全球值得信赖的专科医生、认证医院、注册护士与术后康复团队。",
+    "subheadline": "覆盖全球 250 个国家与地区，助您规划赴印或跨国专科治疗与术后护理，全程自主掌控个人联系方式隐私。",
+    "primaryCta": "免费创建账户",
+    "secondaryCta": "了解赴印就医方案",
+    "trustFree": "永久 100% 免费",
+    "trustPrivacy": "手机号码默认隐藏掩码",
+    "trust2fa": "邮箱 OTP 双重验证",
+    "photoCaption": "覆盖 250 个国家 · 11 类医疗与康复角色",
+    "zeroCommission": "零佣金透明网络",
+    "searchTitle": "全球医疗健康实时名录",
+    "countriesLabel": "国家/地区",
+    "citiesLabel": "覆盖城市",
+    "allRoles": "全部医疗与康复角色",
+    "searchPlaceholder": "输入专科、医院、医生或城市（如：Cardiology、New Delhi、Bengaluru）…",
+    "searchBtn": "搜索医疗资源",
+    "popularLabel": "热门搜索：",
+    "hubsLabel": "热门医疗枢纽城市：",
+    "featuredEyebrow": "全球精选医疗专家与机构",
+    "featuredHeading": "认识跨国专科医生、三级医院与国际医疗协调团队",
+    "featuredSubheading": "浏览公开透明的专科背景、临床年限与真实患者评分。免费注册即可查看完整档案或发布您的执业信息。",
+    "exploreAllBtn": "查看全部档案",
+    "listProfileBtn": "免费入驻平台",
+    "featuredBadge": "精选推荐",
+    "adminCheckedBadge": "自主申报 · 管理员已核查",
+    "selfDeclaredBadge": "自主申报",
+    "viewBtn": "查看详情",
+    "yrsExp": "年经验",
+    "newBadge": "新入驻",
+    "storiesEyebrow": "真实患者与家属反馈",
+    "storiesHeading": "来自国际患者与家庭的真实就医体验",
+    "joinBannerBadge": "开放透明的全球医疗连接",
+    "joinBannerHeading": "免费加入 PurnaCare — 无论您是寻求诊疗还是提供专业医疗服务",
+    "joinBannerSubheading": "无竞价排名、无中介倒卖线索，默认保护您的手机隐私，并采用双重邮箱验证码守护账户安全。",
+    "joinPatientBtn": "作为患者或家属免费注册",
+    "joinProviderBtn": "作为医生、护士、医院或机构入驻"
+  },
+  "directory": {
+    "title": "全球医疗与术后康复名录",
+    "subtitle": "按城市、专科、临床年限和评分检索专科医生、认证医院、注册护士、物理治疗师及国际医疗协调员。",
+    "searchResultsFor": "“{query}” 的医疗健康检索结果",
+    "searchPlaceholder": "搜索城市、医院、医生或专科（例如：New Delhi、Cardiology）…",
+    "searchBtn": "立即检索",
+    "clearFilters": "重置全部筛选",
+    "allRoles": "全部角色",
+    "countryLabel": "国家 / 地区",
+    "stateLabel": "省 / 州",
+    "districtLabel": "地区 / 区县",
+    "cityLabel": "城市",
+    "experienceLabel": "从业经验",
+    "anyExperience": "不限经验",
+    "ratingLabel": "最低评分",
+    "anyRating": "不限评分",
+    "sortLabel": "排序方式",
+    "sortFeatured": "精选优先与最高评分",
+    "sortRating": "最高评分",
+    "sortExperience": "最丰富经验",
+    "sortNewest": "最新入驻",
+    "profilesFound": "共找到 {count} 位医疗健康成员",
+    "signInForFull": "登录查看完整资料 →",
+    "viewFullProfile": "查看完整资料 →",
+    "translateTo": "翻译为{language}",
+    "translating": "正在翻译档案内容…",
+    "showOriginal": "显示原文（{language}）",
+    "translatedBadge": "已翻译为{language}",
+    "cachedBadge": "数据库极速缓存翻译",
+    "originalLanguageNote": "该档案原始语言为：{language}",
+    "loginGateTitle": "登录后即可查看完整临床履历、隐私保护联系方式及患者评价",
+    "loginGateSubtitle": "免费会员登录可保护医护人员隐私，并解锁直接咨询、收藏夹及评价功能。",
+    "reviewsTitle": "患者与社区评价",
+    "sendEnquiryBtn": "发送直接就医咨询",
+    "saveShortlist": "加入备选收藏",
+    "savedShortlist": "已收藏至备选",
+    "keywordLabel": "关键词 / 姓名 / 医院或专科",
+    "keywordPlaceholder": "例如：心脏内科、Prakriya 医院、新德里、免费视频问诊…",
+    "roleFilterLabel": "角色 / 职业类别",
+    "allActiveRoles": "全部启用角色",
+    "exp0_2": "0 – 2 年经验",
+    "exp3_5": "3 – 5 年经验",
+    "exp6_10": "6 – 10 年经验",
+    "exp10Plus": "10 年以上经验",
+    "stars4Plus": "4 星及以上",
+    "stars3Plus": "3 星及以上",
+    "stars2Plus": "2 星及以上",
+    "stars1Plus": "1 星及以上",
+    "anyCountry": "所有国家 / 地区",
+    "anyState": "所有省份 / 州",
+    "anyDistrict": "所有地区 / 区县",
+    "anyCity": "所有城市",
+    "selectCountryFirst": "请先选择国家",
+    "selectStateFirst": "请先选择省份 / 州",
+    "customCityPlaceholder": "或直接输入自定义城镇 / 城市…",
+    "typeToSearch": "输入关键词搜索…",
+    "noMatches": "无匹配结果",
+    "otherOption": "其他",
+    "noProfilesTitle": "未找到匹配的医疗档案",
+    "noProfilesSubtitle": "请尝试放宽地区、角色、从业年限或评分筛选条件。",
+    "yrsExperienceCard": "{years}+ 年临床经验",
+    "prevPage": "← 上一页",
+    "nextPage": "下一页 →",
+    "pageOf": "第 {page} 页，共 {total} 页",
+    "loginRequiredSearchTitle": "登录后即可搜索医疗名录",
+    "loginRequiredSearchSub": "平台管理员当前将名录搜索设为仅限已验证登录会员访问。",
+    "cmsMatchesTitle": "与“{query}”相关的医疗指南与页面内容",
+    "cmsMatchesSubtitle": "来自 PurnaCare 数据库 CMS 的动态医疗指南与医院名录表",
+    "openSectionBtn": "查看指南详情 →"
+  },
+  "treatmentIndia": {
+    "metaTitle": "赴印就医服务 — 国际认证医院、权威专科医生与全流程术后康复",
+    "metaDescription": "规划顺畅安心的印度专科医疗与术后康复之旅：免费或优先病历评估、医院官方医疗签证邀请函、特惠国际机票、认证康复住宿及高评分术后护士照护。",
+    "hero": {
+      "badge": "全流程国际患者支持 · 平台零加价零佣金",
+      "eyebrow": "印度国际医疗与康复中心",
+      "headline": "在印度享受世界级专科医疗，从初诊评估到术后康复全程无忧。",
+      "subheadline": "直接对接印度顶尖国际认证医院与资深专家——涵盖免费与优先病历会诊、官方医疗签证邀请函、特惠机票、无障碍康复住宿及带评分的术后专业护理。",
+      "uploadCta": "上传病历获取免费评估",
+      "findSpecialistCta": "查找印度专科医生",
+      "stats": [
+        {
+          "value": "60–80%",
+          "label": "相比欧美私立医疗的平均费用节省"
+        },
+        {
+          "value": "0 等待",
+          "label": "快速安排精密检查与专科手术排期"
+        },
+        {
+          "value": "JCI / NABH",
+          "label": "国际权威认证三级综合与专科医院"
+        },
+        {
+          "value": "6 大步骤",
+          "label": "涵盖会诊、签证、机票、住宿与术后护理"
+        }
+      ]
+    },
+    "whyIndia": {
+      "eyebrow": "为什么众多国际患者选择赴印治疗",
+      "heading": "顶尖临床技术、零排期等待与高性价比个性化康复",
+      "subheading": "每年有来自 120 多个国家的患者家庭前往新德里、班加罗尔、钦奈、孟买、海得拉巴、科钦和昌迪加尔接受高难度专科诊疗。",
+      "items": [
+        {
+          "title": "国际认证世界级医院",
+          "description": "JCI 与 NABH 认证大型医疗中心，配备达芬奇手术机器人、杂交导管室、质子放疗中心及专属国际患者服务专席。"
+        },
+        {
+          "title": "拥有欧美临床背景的资深专家",
+          "description": "众多主任医师曾于英国、美国、德国及新加坡深造，在心脏外科、骨科关节、肿瘤靶向与放化疗、神经外科及器官移植领域经验丰富。"
+        },
+        {
+          "title": "零排期等待，快速入院",
+          "description": "抵印后数日内即可安排精密影像诊断与手术治疗，免去数月漫长排队等待。"
+        },
+        {
+          "title": "透明合理的医疗费用",
+          "description": "行前提供清晰的书面治疗方案与预估费用，整体花费通常仅为欧美私立医院的 20%–40%，平台不收取任何中介提成。"
+        },
+        {
+          "title": "个性化术后康复与护理",
+          "description": "出院后可预约具有 ICU 背景的注册护士、骨科/神经康复理疗师及贴心护工上门照护，确保安全康复后再乘机返程。"
+        }
+      ]
+    },
+    "consultationGuide": {
+      "eyebrow": "第一步详解 · 透明灵活的院前会诊方式",
+      "heading": "免费 vs. 优先付费：病历报告评估与专家视频问诊对比指南",
+      "subheading": "您可以先提交既有检查报告进行免费初步筛查，也可直接预约科室主任一对一深度付费视频第二诊疗意见。",
+      "filterAll": "全部问诊方案",
+      "filterFree": "免费初步评估",
+      "filterPaid": "优先付费专家会诊",
+      "colService": "会诊与评估项目",
+      "colTier": "费用类型",
+      "colTurnaround": "预计反馈时效",
+      "colIncludes": "服务包含内容",
+      "colBestFor": "适用患者场景",
+      "freeBadge": "免费",
+      "paidBadge": "医院/专家直收付费",
+      "options": [
+        {
+          "kind": "free",
+          "service": "病历与检查报告初步评估",
+          "tier": "免费 ($0)",
+          "turnaround": "24 – 48 小时",
+          "includes": "初步评估适应症、建议治疗科室与方案框架、预计住院天数及参考费用区间。",
+          "bestFor": "希望对比多家印度医院并评估整体预算的患者与家属。"
+        },
+        {
+          "kind": "paid",
+          "service": "资深专家优先书面第二诊疗意见",
+          "tier": "付费（参考 $40 – $120）",
+          "turnaround": "当日 / 24 小时内",
+          "includes": "由指定科室主任审阅 MRI/CT/造影/病理报告，出具详尽书面诊疗意见及手术/非手术替代方案对比。",
+          "bestFor": "心脏、肿瘤、脊柱或移植等复杂疑难病例需权威第二意见。"
+        },
+        {
+          "kind": "free",
+          "service": "国际患者专席视频导诊沟通",
+          "tier": "免费 ($0)",
+          "turnaround": "24 小时内预约",
+          "includes": "15 分钟国际患者服务部视频沟通，解答入院流程、医学翻译陪诊及签证材料准备。",
+          "bestFor": "首次规划赴印就医、希望了解行程细节的患者及陪护家属。"
+        },
+        {
+          "kind": "paid",
+          "service": "主刀/主治专家 1 对 1 实时视频会诊",
+          "tier": "付费（参考 $30 – $100）",
+          "turnaround": "优先预约专属时段",
+          "includes": "与拟主治外科或内科专家进行 30 分钟实时视频问诊，家属可共同提问，会后提供专家签字临床纪要。",
+          "bestFor": "行前敲定主治专家并确认出发前用药与术前准备。"
+        }
+      ]
+    },
+    "journey": {
+      "eyebrow": "国际患者赴印就医全流程 6 大步骤",
+      "heading": "从国内远程评估到安全康复返程的清晰路径",
+      "subheading": "每一个环节均公开透明、循序渐进，让跨国治疗与家庭陪护更加安心从容。",
+      "steps": [
+        {
+          "number": "01",
+          "title": "医生与医院远程会诊",
+          "description": "直接对接印度顶尖专科医生与医院国际部。可先提交病历报告获取免费初步评估，或预约优先付费专家视频会诊获取深度第二诊疗意见。"
+        },
+        {
+          "number": "02",
+          "title": "医院签发官方医疗签证邀请函",
+          "description": "选定治疗方案后，医院国际患者部将正式签发《医疗签证邀请函（Medical Visa Invitation Letter）》，同步覆盖患者（MED）及随行陪护家属（MED-X），加速电子医疗签证审批。"
+        },
+        {
+          "number": "03",
+          "title": "特惠国际机票与无障碍出行",
+          "description": "通过平台认证的医疗出行团队预订国际航班，享受低于普通在线旅游门户网站的专属医疗折扣票价、灵活改签政策及机场轮椅接送协助。"
+        },
+        {
+          "number": "04",
+          "title": "认证康复酒店与服务式公寓",
+          "description": "对接值得信赖的住宿协调专员，预订距离医院 5–10 分钟车程、安静卫生、无障碍通行且带厨房设施的康复酒店或服务式公寓。"
+        },
+        {
+          "number": "05",
+          "title": "带真实评分的术后专业护理",
+          "description": "出院休养期间可聘请经过社区评价的本地注册护士、ICU 护理人员、康复理疗师与护工，透明查看历史评分、真实评论与排班档期。"
+        },
+        {
+          "number": "06",
+          "title": "探索印度（可选身心康养与文化之旅）",
+          "description": "在主治医生正式评估确认术后恢复良好、适合出行的前提下，可联系可靠的本地旅行协调员，安全体验喀拉拉阿育吠陀康养或印度文化遗产景点。"
+        }
+      ]
+    },
+    "cta": {
+      "eyebrow": "立即开启您的专属诊疗计划",
+      "heading": "需要免费病历评估或匹配印度权威专科专家？",
+      "subheading": "免费创建患者账户，安全发送病历咨询新德里、班加罗尔、钦奈、孟买等地的认证医院，或立即在线浏览专科名录。",
+      "uploadReportsBtn": "上传病历报告获取免费评估",
+      "findSpecialistBtn": "立即查找印度专科医生",
+      "safetyNote": "PurnaCare 绝不向患者收取佣金或医疗加价。任何术后旅行与返程乘机均须先获得主治医生的正式医学许可。"
+    }
+  },
+  "cms": {
+    "about": {
+      "headline": "打造开放、透明、值得信赖的全球医疗健康社区。",
+      "subheadline": "PurnaCare 连接全球 250 个国家与地区的患者、医生、医院、护士与康复协调员，无付费墙、无中介佣金。"
+    },
+    "services": {
+      "headline": "覆盖临床会诊、三级医院治疗、居家护理与跨国康复的全方位支持。",
+      "subheadline": "透明了解各角色服务范围与可选参考收费标准。"
+    },
+    "roles": {
+      "headline": "11 类专业医疗与康复服务角色，汇聚于同一协作网络。",
+      "subheadline": "选择适合您的角色免费注册，享受定制化专业档案与联系方式隐私保护。"
+    },
+    "howItWorks": {
+      "headline": "从 60 秒免费注册到安全的直接医疗连接。",
+      "subheadline": "注册账户、验证邮箱、使用双重邮箱 OTP 登录，并按分步标签向导完善档案。"
+    },
+    "faq": {
+      "headline": "常见问题解答",
+      "subheadline": "关于永久免费机制、隐私保护、赴印就医流程、2FA 安全登录及社区评价的清晰说明。"
+    },
+    "safety": {
+      "headline": "聘请医护与资质自主核验安全指南",
+      "subheadline": "聘请临床医护、居家照护或出行服务前的六项实用安全核验清单。"
+    },
+    "contact": {
+      "headline": "联系 PurnaCare 社区支持团队",
+      "subheadline": "如需账户验证协助、机构入驻指导或国际患者流程咨询，欢迎随时联系我们。"
+    },
+    "privacy": {
+      "headline": "隐私声明与联系方式保护",
+      "subheadline": "了解 PurnaCare 如何默认隐藏手机号码并通过邮箱 OTP 双重验证守护您的账户。"
+    },
+    "terms": {
+      "headline": "平台使用条款",
+      "subheadline": "社区行为准则、诚实资质申报规范、文明评价政策及急救免责声明。"
+    }
+  }
+}

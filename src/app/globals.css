@@ -1,19 +1,87 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #f4f7f6;
-  --ink: #12312c;
-  --muted: #4d6762;
-  --brand: #0f6e62;
-  --brand-dark: #0b4f47;
-  --card: #ffffff;
-  --line: #d7e3e0;
+  --cms-primary: #0b5cab;
+  --cms-primary-dark: #073b70;
+  --cms-secondary: #0d7a8c;
+  --cms-accent: #0d9488;
+  --cms-bg: #f2f7fb;
+  --cms-surface: #ffffff;
+  --cms-ink: #0b2239;
+  --cms-muted: #47627d;
+  --cms-border: #cfe0ee;
+  --cms-heading-font: var(--font-noto-sans), var(--font-noto-devanagari), var(--font-noto-sc), var(--font-noto-arabic), "Kohinoor Devanagari", "Nirmala UI", "Mangal", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --cms-body-font: var(--font-noto-sans), var(--font-noto-devanagari), var(--font-noto-sc), var(--font-noto-arabic), "Kohinoor Devanagari", "Nirmala UI", "Mangal", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --cms-card-radius: 1.25rem;
+  --cms-btn-radius: 9999px;
+  --cms-image-radius: 1.25rem;
+
+  /* Legacy aliases used by /auth/* and /dashboard/* */
+  --bg: var(--cms-bg);
+  --ink: var(--cms-ink);
+  --muted: var(--cms-muted);
+  --brand: var(--cms-primary);
+  --brand-dark: var(--cms-primary-dark);
+  --card: var(--cms-surface);
+  --line: var(--cms-border);
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Compute tint dynamically from active --cms-primary set on <html> */
+  --cms-tint: color-mix(in srgb, var(--cms-primary) 7%, var(--cms-surface));
 }
 
 body {
-  background: var(--bg);
-  color: var(--ink);
-  font-family: Georgia, "Times New Roman", serif;
+  background: var(--cms-bg);
+  color: var(--cms-ink);
+  font-family: var(--cms-body-font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
-a { color: inherit; }
+.cms-heading {
+  font-family: var(--cms-heading-font);
+  letter-spacing: -0.02em;
+}
+
+/* Preserve clean Devanagari Shirorekha, Chinese CJK spacing, and Arabic cursive ligatures across all browsers */
+html:lang(hi) *,
+html:lang(zh-CN) *,
+html:lang(ar) * {
+  letter-spacing: 0 !important;
+}
+
+html:lang(hi) body {
+  line-height: 1.7;
+}
+
+html:lang(hi) .cms-heading,
+html:lang(hi) h1,
+html:lang(hi) h2,
+html:lang(hi) h3 {
+  line-height: 1.38;
+}
+
+html:lang(zh-CN) .cms-heading,
+html:lang(zh-CN) h1,
+html:lang(zh-CN) h2,
+html:lang(zh-CN) h3 {
+  line-height: 1.36;
+}
+
+html:lang(ar) .cms-heading,
+html:lang(ar) h1,
+html:lang(ar) h2,
+html:lang(ar) h3 {
+  line-height: 1.42;
+}
+
+a {
+  color: inherit;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}

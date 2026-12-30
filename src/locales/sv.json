@@ -1,0 +1,355 @@
+{
+  "meta": {
+    "localeCode": "sv",
+    "htmlLang": "sv",
+    "hreflang": "sv",
+    "dir": "ltr",
+    "nativeName": "Svenska",
+    "englishName": "Swedish",
+    "countryName": "Sverige",
+    "siteTitle": "PurnaCare — Pålitligt Globalt Nätverk för Sjukvård & Internationell Behandling",
+    "siteTagline": "Globalt Nätverk för Vård & Återhämtning",
+    "announcement": "Anslut till läkare, sjukhus och familjer i 250 länder — 100 % Gratis · 0 % Provision · Skyddat med 2FA."
+  },
+  "banner": {
+    "suggestionTemplate": "Det verkar som att du föredrar svenska. Vill du byta till {language}?",
+    "switchYes": "Ja, byt till {language}",
+    "stayCurrent": "Fortsätt på {current}"
+  },
+  "nav": {
+    "home": "Hem",
+    "findCare": "Hitta Vård",
+    "treatmentInIndia": "Vård i Indien",
+    "services": "Vård & Tjänster",
+    "allServices": "Alla Vårdtjänster",
+    "communityRoles": "Roller i Nätverket",
+    "about": "Om oss",
+    "howItWorks": "Så fungerar det",
+    "faq": "Vanliga frågor",
+    "safety": "Säkerhets- & Verifieringsguide",
+    "contact": "Kontakt",
+    "privacy": "Integritetspolicy",
+    "terms": "Användarvillkor",
+    "signIn": "Logga in",
+    "joinFree": "Gå med gratis",
+    "dashboard": "Översikt",
+    "profile": "Profil",
+    "signOut": "Logga ut",
+    "languageLabel": "Språk",
+    "footerPlatform": "Plattform",
+    "footerCare": "Sjukvård & Vård i Indien",
+    "footerTrust": "Trygghet & Åtkomst",
+    "emergencyDisclaimer": "Informativ vårdkatalog — inte en akutsjukvårdstjänst. Vid akuta medicinska nödsituationer, ring omedelbart ditt lokala nödnummer."
+  },
+  "roles": {
+    "PATIENT": "Patient / Anhörig",
+    "HOSPITAL": "Sjukhus / Klinik",
+    "DOCTOR": "Läkare / Specialist",
+    "NURSE": "Legitimerad Sjuksköterska",
+    "CAREGIVER": "Hemvårdare / Omsorgsgivare",
+    "PHYSIOTHERAPIST": "Fysioterapeut",
+    "MEDICAL_TOURISM_FACILITATOR": "Internationell Vårdkoordinator",
+    "TRAVEL_AGENCY": "Medicinsk Reseservice",
+    "HOTEL": "Återhämtningshotell / Boende",
+    "AMBULANCE": "Patienttransport / Ambulans",
+    "VOLUNTEER": "Vårdvolontär"
+  },
+  "home": {
+    "badge": "100 % Kostnadsfritt Vårdnätverk · Noll Provision",
+    "eyebrow": "PÅLITLIGT INTERNATIONELLT SJUKVÅRDSNÄTVERK",
+    "headline": "Kontakta betrodda specialistläkare, sjukhus, sjuksköterskor och rehabiliteringspartner direkt världen över.",
+    "subheadline": "Hitta specialister i 250 länder, planera trygg behandling och eftervård i Indien eller utomlands och behåll full kontroll över din telefonintegritet.",
+    "primaryCta": "Skapa Gratiskonto",
+    "secondaryCta": "Guide till Vård i Indien",
+    "trustFree": "Alltid 100 % Gratis",
+    "trustPrivacy": "Maskerat Mobilnummer",
+    "trust2fa": "2-Stegs E-post-OTP",
+    "photoCaption": "Betrott i 250 Länder & 11 Vårdroller",
+    "zeroCommission": "0 % Provisionsnätverk",
+    "searchTitle": "Global Vårdkatalog i Realtid",
+    "countriesLabel": "Länder",
+    "citiesLabel": "Städer",
+    "allRoles": "Alla Vård- & Återhämtningsroller",
+    "searchPlaceholder": "Specialitet, läkare, sjukhus eller stad (t.ex. Cardiology, New Delhi, Bengaluru)…",
+    "searchBtn": "Sök Vård",
+    "popularLabel": "Populära sökningar:",
+    "hubsLabel": "Aktiva vårdnav:",
+    "featuredEyebrow": "GLOBALT VÅRDNÄTVERK",
+    "featuredHeading": "Möt specialister, sjukhus och internationella vårdkoordinatorer",
+    "featuredSubheading": "Utforska profiler med tydliga specialiteter, klinisk erfarenhet och verifierade patientomdömen.",
+    "exploreAllBtn": "Utforska Alla Profiler",
+    "listProfileBtn": "Registrera Din Profil Gratis",
+    "featuredBadge": "Utvald",
+    "adminCheckedBadge": "Självdeklarerad · Admin-kontrollerad",
+    "selfDeclaredBadge": "Självdeklarerad",
+    "viewBtn": "Visa profil",
+    "yrsExp": "års erf.",
+    "newBadge": "Ny",
+    "storiesEyebrow": "BERÄTTELSER FRÅN NÄTVERKET",
+    "storiesHeading": "Verkliga erfarenheter från familjer och internationella patienter",
+    "joinBannerBadge": "Öppet Globalt Sjukvårdsnätverk",
+    "joinBannerHeading": "Gå med i PurnaCare Gratis — För Patienter och Vårdpersonal",
+    "joinBannerSubheading": "Inga köpta topplaceringar, inga mellanhänder och full kontroll över ditt telefonnummer med tvåfaktors-OTP.",
+    "joinPatientBtn": "Gå med som Patient eller Familj (Gratis)",
+    "joinProviderBtn": "Gå med som Läkare, Sjuksköterska eller Sjukhus"
+  },
+  "directory": {
+    "title": "Global Katalog för Sjukvård och Återhämtning",
+    "subtitle": "Sök läkare, ackrediterade sjukhus, sjuksköterskor, fysioterapeuter och koordinatorer efter stad, specialitet, erfarenhet och betyg.",
+    "searchResultsFor": "Sökresultat i vårdkatalogen för \"{query}\"",
+    "searchPlaceholder": "Sök stad, sjukhus, specialist eller område (t.ex. New Delhi, Cardiology)…",
+    "searchBtn": "Sök",
+    "clearFilters": "Återställ filter",
+    "allRoles": "Alla roller",
+    "countryLabel": "Land",
+    "stateLabel": "Delstat / Region",
+    "districtLabel": "Distrikt",
+    "cityLabel": "Stad",
+    "experienceLabel": "Erfarenhet",
+    "anyExperience": "Valfri erfarenhet",
+    "ratingLabel": "Lägsta betyg",
+    "anyRating": "Alla betyg",
+    "sortLabel": "Sortera efter",
+    "sortFeatured": "Utvalda & Högst Betyg",
+    "sortRating": "Högst Betyg",
+    "sortExperience": "Mest Erfarenhet",
+    "sortNewest": "Senast Anslutna",
+    "profilesFound": "{count} vårdprofiler hittades",
+    "signInForFull": "Logga in för fullständig profil →",
+    "viewFullProfile": "Visa fullständig profil →",
+    "translateTo": "Översätt till {language}",
+    "translating": "Översätter profil…",
+    "showOriginal": "Visa original ({language})",
+    "translatedBadge": "Översatt till {language}",
+    "cachedBadge": "Direkt cachad översättning",
+    "originalLanguageNote": "Profil skriven på {language}",
+    "loginGateTitle": "Logga in för att se fullständiga meriter, skyddade kontaktuppgifter och omdömen",
+    "loginGateSubtitle": "Gratis inloggning skyddar vårdgivares integritet och låser upp direktförfrågningar och favoriter.",
+    "reviewsTitle": "Patient- och Nätverksomdömen",
+    "sendEnquiryBtn": "Skicka Direkt Vårdförfrågan",
+    "saveShortlist": "Spara i Favoriter",
+    "savedShortlist": "Sparad i Favoriter",
+    "keywordLabel": "Sökord / Namn / Specialitet",
+    "keywordPlaceholder": "t.ex. Kardiologi, Prakriya Hospital, New Delhi, gratis konsultation…",
+    "roleFilterLabel": "Roll / Yrke",
+    "allActiveRoles": "Alla aktiva roller",
+    "exp0_2": "0 – 2 år",
+    "exp3_5": "3 – 5 år",
+    "exp6_10": "6 – 10 år",
+    "exp10Plus": "10+ år",
+    "stars4Plus": "4+ stjärnor",
+    "stars3Plus": "3+ stjärnor",
+    "stars2Plus": "2+ stjärnor",
+    "stars1Plus": "1+ stjärna",
+    "anyCountry": "Alla länder",
+    "anyState": "Alla delstater / län",
+    "anyDistrict": "Alla distrikt",
+    "anyCity": "Alla städer",
+    "selectCountryFirst": "Välj land först",
+    "selectStateFirst": "Välj delstat först",
+    "customCityPlaceholder": "Eller skriv egen ort / stad…",
+    "typeToSearch": "Skriv för att söka…",
+    "noMatches": "Inga träffar",
+    "otherOption": "Annat",
+    "noProfilesTitle": "Inga matchande profiler hittades",
+    "noProfilesSubtitle": "Försök bredda dina filter för plats, roll, erfarenhet eller betyg.",
+    "yrsExperienceCard": "{years}+ års erfarenhet",
+    "prevPage": "← Föregående",
+    "nextPage": "Nästa →",
+    "pageOf": "Sida {page} av {total}",
+    "loginRequiredSearchTitle": "Inloggning krävs för att söka i katalogen",
+    "loginRequiredSearchSub": "Katalogsökning är för närvarande begränsad till verifierade medlemmar.",
+    "cmsMatchesTitle": "Vårdguider & sidor som matchar \"{query}\"",
+    "cmsMatchesSubtitle": "Dynamiska artiklar och sjukhustabeller från PurnaCare CMS-databasen",
+    "openSectionBtn": "Öppna avsnitt →"
+  },
+  "treatmentIndia": {
+    "metaTitle": "Vård i Indien — Ackrediterade Sjukhus, Specialister & Komplett Eftervård",
+    "metaDescription": "Planera smidig specialistvård och postoperativ omvårdnad i Indien: kostnadsfri eller prioriterad journalgranskning, officiell inbjudan för medicinskt visum, rabatterade flyg, verifierat boende och betygsatt hemsjukvård.",
+    "hero": {
+      "badge": "Helhetsstöd för Internationella Patienter · Inga Plattformsavgifter",
+      "eyebrow": "SJUKVÅRD & ÅTERHÄMTNING I INDIEN",
+      "headline": "Specialistvård i världsklass i Indien, med tryggt stöd från första bedömning till full återhämtning.",
+      "subheadline": "Få direktkontakt med Indiens ledande ackrediterade sjukhus och internationellt utbildade specialister — med tydlig journalgranskning, officiell inbjudan för medicinskt visum, anpassat boende och betygsatt omvårdnad.",
+      "uploadCta": "Skicka Medicinska Rapporter (Gratis Granskning)",
+      "findSpecialistCta": "Hitta en Specialist i Indien",
+      "stats": [
+        {
+          "value": "60–80 %",
+          "label": "Lägre behandlingskostnad jämfört med privat vård i väst"
+        },
+        {
+          "value": "0 Väntetid",
+          "label": "Omedelbar bokning av diagnostik och kirurgi"
+        },
+        {
+          "value": "JCI / NABH",
+          "label": "Internationellt ackrediterade specialistsjukhus"
+        },
+        {
+          "value": "6 Steg",
+          "label": "Strukturerad resa från konsultation till eftervård"
+        }
+      ]
+    },
+    "whyIndia": {
+      "eyebrow": "VARFÖR PATIENTER VÄLJER BEHANDLING I INDIEN",
+      "heading": "Medicinsk spetskompetens förenad med personlig och prisvärd eftervård",
+      "subheading": "Patienter från över 120 länder reser årligen till New Delhi, Bengaluru, Chennai, Mumbai, Hyderabad, Kochi och Chandigarh.",
+      "items": [
+        {
+          "title": "Ackrediterade Sjukhus i Världsklass",
+          "description": "JCI- och NABH-certifierade vårdcenter med robotkirurgi, hybrida hjärtlabb, protonterapi och internationella patientmottagningar."
+        },
+        {
+          "title": "Internationellt Utbildade Överläkare",
+          "description": "Seniora specialister med vidareutbildning i Storbritannien, USA, Tyskland och Singapore inom kardiologi, ortopedi, onkologi, neurokirurgi och transplantation."
+        },
+        {
+          "title": "Inga Vårdköer",
+          "description": "Omedelbar tidsbokning för bilddiagnostik och operationer inom några dagar istället för månaders väntan."
+        },
+        {
+          "title": "Transparenta och Rimliga Kostnader",
+          "description": "Skriftliga kostnadsförslag före avresa — normalt 60–80 % lägre kostnad utan plattformsprovision."
+        },
+        {
+          "title": "Personlig Postoperativ Omvårdnad",
+          "description": "IVA-utbildade sjuksköterskor, fysioterapeuter och omsorgspersonal stödjer trygg återhämtning före hemresan."
+        }
+      ]
+    },
+    "consultationGuide": {
+      "eyebrow": "STEG 1 I DETALJ · TYDLIGA KONSULTATIONSVAL",
+      "heading": "Gratis vs. Prioriterade Betalda Videokonsultationer & Journalgranskningar",
+      "subheading": "Skicka in befintliga undersökningar för en kostnadsfri första sjukhusbedömning eller boka en fördjupad betald second opinion direkt med en överläkare.",
+      "filterAll": "Alla Alternativ",
+      "filterFree": "Kostnadsfria Bedömningar",
+      "filterPaid": "Prioriterade Specialistval",
+      "colService": "Konsultationsväg",
+      "colTier": "Avgift",
+      "colTurnaround": "Svarstid",
+      "colIncludes": "Vad som Ingår",
+      "colBestFor": "Passar Bäst För",
+      "freeBadge": "GRATIS",
+      "paidBadge": "BETALAS DIREKT TILL SJUKHUS / LÄKARE",
+      "options": [
+        {
+          "kind": "free",
+          "service": "Kostnadsfri Första Granskning av Medicinska Rapporter",
+          "tier": "Gratis ($0)",
+          "turnaround": "24 – 48 timmar",
+          "includes": "Preliminär medicinsk bedömning, föreslagen behandlingsplan, beräknad vårdtid och ungefärlig kostnadsram.",
+          "bestFor": "Jämföra sjukhus och planera den totala vårdbudgeten."
+        },
+        {
+          "kind": "paid",
+          "service": "Prioriterad Skriftlig Second Opinion av Överläkare",
+          "tier": "Betald (ca $40 – $120)",
+          "turnaround": "Samma dag / Inom 24 tim",
+          "includes": "Detaljerat skriftligt utlåtande om MR/DT/angiografi/biopsi av namngiven senior specialist med behandlingsalternativ.",
+          "bestFor": "Komplexa fall inom hjärta, onkologi, rygg eller transplantation."
+        },
+        {
+          "kind": "free",
+          "service": "Introduktionssamtal via Video med Internationell Koordinator",
+          "tier": "Gratis ($0)",
+          "turnaround": "Bokas inom 24 timmar",
+          "includes": "15 minuters videosamtal om inskrivning, tolkstöd och underlag för medicinskt visum.",
+          "bestFor": "Patienter och medföljare som planerar sin första vårdresa."
+        },
+        {
+          "kind": "paid",
+          "service": "1-mot-1 Live Videokonsultation med Behandlande Specialist",
+          "tier": "Betald (ca $30 – $100)",
+          "turnaround": "Prioriterad bokad tid",
+          "includes": "30 minuters direktsamtal med din kirurg eller läkare, frågestund med anhöriga och signerad sammanfattning.",
+          "bestFor": "Fastställa val av kirurg och förberedelser före avresa."
+        }
+      ]
+    },
+    "journey": {
+      "eyebrow": "PATIENTRESAN I 6 TYDLIGA STEG",
+      "heading": "Så fungerar behandling och återhämtning i Indien steg för steg",
+      "subheading": "Varje steg är strukturerat och transparent från hemlandet till trygg hemkomst.",
+      "steps": [
+        {
+          "number": "01",
+          "title": "Läkar- & Sjukhuskonsultation",
+          "description": "Kontakta ledande specialister direkt. Välj mellan kostnadsfri första rapportgranskning eller prioriterad betald videokonsultation för second opinion."
+        },
+        {
+          "number": "02",
+          "title": "Officiell Inbjudan för Medicinskt Visum",
+          "description": "När behandlingsplanen valts utfärdar sjukhuset ett officiellt Medical Visa Invitation Letter (MED för patient och MED-X för medföljare) för smidig visumhantering."
+        },
+        {
+          "number": "03",
+          "title": "Rabatterade Internationella Flyg & Resor",
+          "description": "Boka internationella flyg via verifierade medicinska resedeskar till lägre priser än vanliga reseportaler, med ombokningsflexibilitet och rullstolsassistans."
+        },
+        {
+          "number": "04",
+          "title": "Verifierade Hotell & Återhämtningsboenden",
+          "description": "Boka lugna, rullstolsanpassade hotell eller servicelägenheter med pentry bara minuter från sjukhuset."
+        },
+        {
+          "number": "05",
+          "title": "Betygsatt Postoperativ Omvårdnad",
+          "description": "Anlita legitimerade lokala sjuksköterskor, fysioterapeuter och vårdare med öppna betyg, verifierade omdömen och tillgänglighet."
+        },
+        {
+          "number": "06",
+          "title": "Upptäck Indien (Valfri Friskvårds- & Återhämtningsresa)",
+          "description": "För patienter som fått medicinskt klartecken av sin läkare efter återhämtningen hjälper betrodda lokala koordinatorer till med lugna hälso- och kulturupplevelser."
+        }
+      ]
+    },
+    "cta": {
+      "eyebrow": "PÅBÖRJA DIN VÅRDPLAN IDAG",
+      "heading": "Redo för en kostnadsfri journalgranskning eller specialistkontakt?",
+      "subheading": "Skapa ett gratis patientkonto för att kontakta ackrediterade sjukhus i Indien eller sök direkt i vårdkatalogen.",
+      "uploadReportsBtn": "Skicka Medicinska Rapporter (Gratis Granskning)",
+      "findSpecialistBtn": "Hitta en Specialist i Indien",
+      "safetyNote": "PurnaCare tar aldrig ut provision på vård. Resor efter behandling sker alltid först efter godkännande av behandlande läkare."
+    }
+  },
+  "cms": {
+    "about": {
+      "headline": "Ett öppet och pålitligt globalt sjukvårdsnätverk.",
+      "subheadline": "PurnaCare förenar patienter, läkare, sjukhus och sjuksköterskor i 250 länder utan betalväggar."
+    },
+    "services": {
+      "headline": "Specialistvård, hemsjukvård & internationellt återhämtningsstöd.",
+      "subheadline": "Utforska kliniska tjänster och valfria riktvärden för avgifter."
+    },
+    "roles": {
+      "headline": "11 specialiserade vård- och stödroller i ett sammanhållet nätverk.",
+      "subheadline": "Gå med gratis med anpassade profilfält och full integritetskontroll."
+    },
+    "howItWorks": {
+      "headline": "Från gratis registrering till direkt vårdkontakt.",
+      "subheadline": "Skapa konto, verifiera e-post, logga in med 2FA-OTP och fyll i din stegvisa profil."
+    },
+    "faq": {
+      "headline": "Vanliga Frågor",
+      "subheadline": "Tydliga svar om kostnadsfritt medlemskap, telefonintegritet, Vård i Indien och 2FA-säkerhet."
+    },
+    "safety": {
+      "headline": "Säkerhets- & Verifieringsguide",
+      "subheadline": "Sex viktiga kontroller innan du anlitar medicinsk vård eller omsorg i hemmet."
+    },
+    "contact": {
+      "headline": "Kontakta PurnaCare",
+      "subheadline": "Frågor om ditt konto eller internationell patientvård? Hör av dig till oss."
+    },
+    "privacy": {
+      "headline": "Integritetspolicy",
+      "subheadline": "Maskerat mobilnummer som standard och tvåstegsverifiering via e-post."
+    },
+    "terms": {
+      "headline": "Användarvillkor",
+      "subheadline": "Riktlinjer för nätverket, ärliga kvalifikationsuppgifter och akutmedicinsk ansvarsfriskrivning."
+    }
+  }
+}

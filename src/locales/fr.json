@@ -1,0 +1,355 @@
+{
+  "meta": {
+    "localeCode": "fr",
+    "htmlLang": "fr",
+    "hreflang": "fr",
+    "dir": "ltr",
+    "nativeName": "Français",
+    "englishName": "French",
+    "countryName": "France",
+    "siteTitle": "PurnaCare — Communauté Mondiale de Santé et de Soins Internationaux",
+    "siteTagline": "Réseau Mondial de Soins et de Convalescence",
+    "announcement": "Rejoignez médecins, hôpitaux et familles dans 250 pays — 100 % Gratuit · 0 % de Commission · Sécurisé par 2FA."
+  },
+  "banner": {
+    "suggestionTemplate": "Il semble que vous naviguiez en français. Passer en {language} ?",
+    "switchYes": "Oui, passer en {language}",
+    "stayCurrent": "Rester en {current}"
+  },
+  "nav": {
+    "home": "Accueil",
+    "findCare": "Trouver des Soins",
+    "treatmentInIndia": "Soins en Inde",
+    "services": "Soins & Services",
+    "allServices": "Tous les Services de Soins",
+    "communityRoles": "Rôles de la Communauté",
+    "about": "À propos",
+    "howItWorks": "Fonctionnement",
+    "faq": "FAQ",
+    "safety": "Guide de Sécurité & Vérification",
+    "contact": "Contact",
+    "privacy": "Confidentialité",
+    "terms": "Conditions d'utilisation",
+    "signIn": "Connexion",
+    "joinFree": "Inscription Gratuite",
+    "dashboard": "Tableau de bord",
+    "profile": "Profil",
+    "signOut": "Déconnexion",
+    "languageLabel": "Langue",
+    "footerPlatform": "Plateforme",
+    "footerCare": "Soins & Traitement en Inde",
+    "footerTrust": "Confiance & Accès",
+    "emergencyDisclaimer": "Annuaire d'information médicale — ne remplace pas les services d'urgence. En cas d'urgence vitale, appelez immédiatement les secours locaux."
+  },
+  "roles": {
+    "PATIENT": "Patient / Famille",
+    "HOSPITAL": "Hôpital / Clinique",
+    "DOCTOR": "Médecin / Spécialiste",
+    "NURSE": "Infirmier(ère) Diplômé(e)",
+    "CAREGIVER": "Aide-soignant(e) à domicile",
+    "PHYSIOTHERAPIST": "Kinésithérapeute",
+    "MEDICAL_TOURISM_FACILITATOR": "Coordinateur de Soins Internationaux",
+    "TRAVEL_AGENCY": "Bureau de Voyages Médicaux",
+    "HOTEL": "Résidence / Hôtel de Convalescence",
+    "AMBULANCE": "Transport Sanitaire / Ambulance",
+    "VOLUNTEER": "Bénévole en Santé"
+  },
+  "home": {
+    "badge": "Communauté Santé 100 % Gratuite · Zéro Commission",
+    "eyebrow": "RÉSEAU INTERNATIONAL DE SANTÉ DE CONFIANCE",
+    "headline": "Entrez directement en contact avec des médecins, hôpitaux, infirmiers et équipes de convalescence dans le monde entier.",
+    "subheadline": "Trouvez des spécialistes dans 250 pays, organisez vos soins complets en Inde ou à l'étranger et gardez le contrôle sur la confidentialité de votre téléphone.",
+    "primaryCta": "Créer un Compte Gratuit",
+    "secondaryCta": "Guide des Soins en Inde",
+    "trustFree": "100 % Gratuit à Vie",
+    "trustPrivacy": "Téléphone Masqué par Défaut",
+    "trust2fa": "Sécurité OTP Email 2FA",
+    "photoCaption": "Présent dans 250 Pays & 11 Rôles de Santé",
+    "zeroCommission": "Réseau 0 % Commission",
+    "searchTitle": "Annuaire Mondial des Soins en Direct",
+    "countriesLabel": "Pays",
+    "citiesLabel": "Villes",
+    "allRoles": "Tous les Rôles Médicaux & Convalescence",
+    "searchPlaceholder": "Spécialité, praticien ou ville (ex. Cardiology, New Delhi, Bengaluru)…",
+    "searchBtn": "Rechercher des Soins",
+    "popularLabel": "Recherches fréquentes :",
+    "hubsLabel": "Pôles médicaux actifs :",
+    "featuredEyebrow": "RÉSEAU MONDIAL DE SOINS",
+    "featuredHeading": "Rencontrez des spécialistes, hôpitaux et coordinateurs internationaux",
+    "featuredSubheading": "Consultez des profils détaillant spécialités, années d'expérience et avis vérifiés.",
+    "exploreAllBtn": "Explorer Tous les Profils",
+    "listProfileBtn": "Inscrire Votre Profil Gratuitement",
+    "featuredBadge": "À la une",
+    "adminCheckedBadge": "Auto-déclaré · Vérifié par Admin",
+    "selfDeclaredBadge": "Auto-déclaré",
+    "viewBtn": "Voir le profil",
+    "yrsExp": "ans d'exp.",
+    "newBadge": "Nouveau",
+    "storiesEyebrow": "TÉMOIGNAGES DE LA COMMUNAUTÉ",
+    "storiesHeading": "Expériences réelles de familles et de patients internationaux",
+    "joinBannerBadge": "Réseau Médical Ouvert et Éthique",
+    "joinBannerHeading": "Rejoignez PurnaCare Gratuitement — Patients comme Professionnels de Santé",
+    "joinBannerSubheading": "Aucun classement payant, aucun courtier revendeur de contacts et une sécurité renforcée par code OTP par e-mail.",
+    "joinPatientBtn": "Rejoindre comme Patient ou Famille (Gratuit)",
+    "joinProviderBtn": "Rejoindre comme Médecin, Infirmier ou Hôpital"
+  },
+  "directory": {
+    "title": "Annuaire Mondial de Santé et de Convalescence",
+    "subtitle": "Recherchez médecins, hôpitaux accrédités, infirmiers, kinésithérapeutes et coordinateurs par ville, spécialité, expérience et note.",
+    "searchResultsFor": "Résultats de l'annuaire médical pour « {query} »",
+    "searchPlaceholder": "Rechercher une ville, un hôpital ou une spécialité (ex. New Delhi, Cardiology)…",
+    "searchBtn": "Rechercher",
+    "clearFilters": "Réinitialiser les filtres",
+    "allRoles": "Tous les rôles",
+    "countryLabel": "Pays",
+    "stateLabel": "État / Région",
+    "districtLabel": "District",
+    "cityLabel": "Ville",
+    "experienceLabel": "Expérience",
+    "anyExperience": "Toute expérience",
+    "ratingLabel": "Note minimale",
+    "anyRating": "Toutes les notes",
+    "sortLabel": "Trier par",
+    "sortFeatured": "À la une & Mieux notés",
+    "sortRating": "Meilleure note",
+    "sortExperience": "Plus d'expérience",
+    "sortNewest": "Récemment inscrits",
+    "profilesFound": "{count} profils de santé trouvés",
+    "signInForFull": "Connectez-vous pour voir le profil complet →",
+    "viewFullProfile": "Voir le profil complet →",
+    "translateTo": "Traduire en {language}",
+    "translating": "Traduction du profil…",
+    "showOriginal": "Afficher l'original ({language})",
+    "translatedBadge": "Traduit en {language}",
+    "cachedBadge": "Traduction instantanée en cache",
+    "originalLanguageNote": "Profil rédigé en {language}",
+    "loginGateTitle": "Connectez-vous pour consulter le parcours complet, les contacts protégés et les avis",
+    "loginGateSubtitle": "La connexion gratuite protège les praticiens et débloque les demandes directes et les listes de favoris.",
+    "reviewsTitle": "Avis des Patients et de la Communauté",
+    "sendEnquiryBtn": "Envoyer une Demande de Soins",
+    "saveShortlist": "Ajouter aux Favoris",
+    "savedShortlist": "Enregistré dans les Favoris",
+    "keywordLabel": "Mot-clé / Nom / Spécialité",
+    "keywordPlaceholder": "ex. Cardiologie, Hôpital Prakriya, New Delhi, consultation gratuite…",
+    "roleFilterLabel": "Rôle / Profession",
+    "allActiveRoles": "Tous les rôles actifs",
+    "exp0_2": "0 – 2 ans",
+    "exp3_5": "3 – 5 ans",
+    "exp6_10": "6 – 10 ans",
+    "exp10Plus": "10+ ans",
+    "stars4Plus": "4+ étoiles",
+    "stars3Plus": "3+ étoiles",
+    "stars2Plus": "2+ étoiles",
+    "stars1Plus": "1+ étoile",
+    "anyCountry": "Tous les pays",
+    "anyState": "Tous les États / régions",
+    "anyDistrict": "Tous les districts",
+    "anyCity": "Toutes les villes",
+    "selectCountryFirst": "Sélectionnez d’abord un pays",
+    "selectStateFirst": "Sélectionnez d’abord une région",
+    "customCityPlaceholder": "Ou saisissez une ville / commune…",
+    "typeToSearch": "Tapez pour rechercher…",
+    "noMatches": "Aucun résultat",
+    "otherOption": "Autre",
+    "noProfilesTitle": "Aucun profil correspondant",
+    "noProfilesSubtitle": "Essayez d’élargir vos filtres de lieu, rôle, expérience ou note.",
+    "yrsExperienceCard": "{years}+ ans d’expérience",
+    "prevPage": "← Précédent",
+    "nextPage": "Suivant →",
+    "pageOf": "Page {page} sur {total}",
+    "loginRequiredSearchTitle": "Connexion requise pour rechercher dans l’annuaire",
+    "loginRequiredSearchSub": "La recherche est actuellement réservée aux membres vérifiés connectés.",
+    "cmsMatchesTitle": "Guides & pages correspondant à « {query} »",
+    "cmsMatchesSubtitle": "Articles dynamiques et tableaux hospitaliers issus de la base CMS",
+    "openSectionBtn": "Voir la section →"
+  },
+  "treatmentIndia": {
+    "metaTitle": "Soins en Inde — Hôpitaux Accrédités, Spécialistes et Convalescence Complète",
+    "metaDescription": "Organisez votre parcours médical et votre convalescence en Inde : étude gratuite ou prioritaire de dossier médical, lettre officielle de visa médical, vols à tarifs préférentiels, hébergements vérifiés et soins infirmiers notés.",
+    "hero": {
+      "badge": "Accompagnement International Complet · Zéro Majoration Plateforme",
+      "eyebrow": "SOINS MÉDICAUX & CONVALESCENCE EN INDE",
+      "headline": "Des traitements médicaux d'excellence en Inde, accompagnés du premier avis jusqu'au rétablissement complet.",
+      "subheadline": "Échangez directement avec les grands hôpitaux accrédités et chirurgiens spécialistes en Inde — étude de dossier, invitation officielle au visa médical, séjours adaptés et soins infirmiers post-opératoires évalués.",
+      "uploadCta": "Envoyer un Dossier Médical (Évaluation Gratuite)",
+      "findSpecialistCta": "Trouver un Spécialiste en Inde",
+      "stats": [
+        {
+          "value": "60–80 %",
+          "label": "Économies moyennes face aux tarifs privés occidentaux"
+        },
+        {
+          "value": "0 Attente",
+          "label": "Accès rapide au diagnostic et au bloc opératoire"
+        },
+        {
+          "value": "JCI / NABH",
+          "label": "Hôpitaux tertiaires accrédités aux normes internationales"
+        },
+        {
+          "value": "6 Étapes",
+          "label": "Parcours clinique, visa, vol, séjour et soins infirmiers"
+        }
+      ]
+    },
+    "whyIndia": {
+      "eyebrow": "POURQUOI CHOISIR UN TRAITEMENT EN INDE",
+      "heading": "L'excellence clinique alliée à une convalescence humaine et accessible",
+      "subheading": "Des familles de plus de 120 pays choisissent New Delhi, Bengaluru, Chennai, Mumbai, Hyderabad, Kochi et Chandigarh pour leurs interventions spécialisées.",
+      "items": [
+        {
+          "title": "Hôpitaux Accrédités de Rang Mondial",
+          "description": "Centres certifiés JCI et NABH dotés de chirurgie robotique, salles hybrides de cardiologie, protonthérapie et bureaux dédiés aux patients internationaux."
+        },
+        {
+          "title": "Spécialistes Formés à l'International",
+          "description": "Praticiens seniors formés en Inde, au Royaume-Uni, aux États-Unis, en Allemagne et à Singapour en cardiologie, orthopédie, oncologie, neurochirurgie et greffes."
+        },
+        {
+          "title": "Aucun Délai d'Attente",
+          "description": "Planification immédiate des bilans et interventions chirurgicales en quelques jours, sans listes d'attente de plusieurs mois."
+        },
+        {
+          "title": "Coûts Transparents et Maîtrisés",
+          "description": "Devis médicaux écrits avant le départ, généralement 60 à 80 % plus abordables, sans aucune commission ajoutée par PurnaCare."
+        },
+        {
+          "title": "Suivi Post-Opératoire Personnalisé",
+          "description": "Infirmiers diplômés, kinésithérapeutes et aides-soignants accompagnent votre récupération avant votre vol retour."
+        }
+      ]
+    },
+    "consultationGuide": {
+      "eyebrow": "ÉTAPE 1 EN DÉTAIL · OPTIONS DE CONSULTATION CLAIRES",
+      "heading": "Comparatif : Téléconsultations Vidéo et Études de Dossiers Gratuits vs. Prioritaires Payants",
+      "subheading": "Transmettez vos examens pour une pré-évaluation hospitalière gratuite ou réservez un deuxième avis approfondi payant directement avec un chef de service.",
+      "filterAll": "Toutes les Options",
+      "filterFree": "Options d'Évaluation Gratuites",
+      "filterPaid": "Options Spécialistes Prioritaires Payantes",
+      "colService": "Type de Consultation",
+      "colTier": "Tarification",
+      "colTurnaround": "Délai Moyen",
+      "colIncludes": "Prestations Incluses",
+      "colBestFor": "Idéal Pour",
+      "freeBadge": "GRATUIT",
+      "paidBadge": "PAYANT DIRECT HÔPITAL / MÉDECIN",
+      "options": [
+        {
+          "kind": "free",
+          "service": "Pré-évaluation Initiale du Dossier Médical",
+          "tier": "Gratuit (0 $)",
+          "turnaround": "24 à 48 heures",
+          "includes": "Vérification d'éligibilité clinique, orientation thérapeutique indicative, durée estimée d'hospitalisation et fourchette budgétaire.",
+          "bestFor": "Comparer plusieurs établissements et estimer le budget global."
+        },
+        {
+          "kind": "paid",
+          "service": "Deuxième Avis Médical Écrit Prioritaire",
+          "tier": "Payant (env. 40 $ – 120 $)",
+          "turnaround": "Jour même / Sous 24 h",
+          "includes": "Analyse écrite approfondie d'IRM, scanner, coronarographie ou biopsie par un consultant senior avec alternatives thérapeutiques.",
+          "bestFor": "Dossiers complexes en cardiologie, oncologie, rachis ou transplantation."
+        },
+        {
+          "kind": "free",
+          "service": "Appel Vidéo d'Orientation Coordinateur",
+          "tier": "Gratuit (0 $)",
+          "turnaround": "Sous 24 heures",
+          "includes": "Entretien vidéo de 15 min avec le bureau international couvrant logistique, interprétariat et formalités de visa médical.",
+          "bestFor": "Patients et accompagnants préparant un premier séjour médical."
+        },
+        {
+          "kind": "paid",
+          "service": "Téléconsultation Vidéo Individuelle avec le Spécialiste",
+          "tier": "Payant (env. 30 $ – 100 $)",
+          "turnaround": "Créneau prioritaire réservé",
+          "includes": "Consultation vidéo de 30 min en direct avec le chirurgien ou médecin traitant, questions-réponses avec la famille et compte rendu signé.",
+          "bestFor": "Valider le choix du chirurgien et préparer le traitement pré-voyage."
+        }
+      ]
+    },
+    "journey": {
+      "eyebrow": "PARCOURS PATIENT INTERNATIONAL EN 6 ÉTAPES",
+      "heading": "Votre parcours médical et de convalescence en Inde étape par étape",
+      "subheading": "Chaque étape est transparente, structurée et centrée sur la sécurité médicale du patient.",
+      "steps": [
+        {
+          "number": "01",
+          "title": "Consultation Médecin & Hôpital",
+          "description": "Contactez directement les meilleurs spécialistes. Choisissez entre une étude initiale gratuite de vos rapports médicaux ou une téléconsultation vidéo prioritaire payante pour un second avis approfondi."
+        },
+        {
+          "number": "02",
+          "title": "Lettre Officielle d'Invitation au Visa Médical",
+          "description": "Une fois le plan de soins retenu, l'hôpital délivre une lettre officielle d'invitation au Visa Médical (MED / MED-X) facilitant l'obtention rapide du visa pour le patient et son accompagnant."
+        },
+        {
+          "number": "03",
+          "title": "Vols Internationaux à Tarifs Préférentiels",
+          "description": "Réservez vos vols internationaux via nos bureaux spécialisés à des tarifs inférieurs aux portails grand public, avec flexibilité de dates et assistance fauteuil roulant."
+        },
+        {
+          "number": "04",
+          "title": "Hébergements & Séjours de Convalescence Vérifiés",
+          "description": "Réservez avec des partenaires hôteliers vérifiés un hôtel calme et accessible ou un appartement médicalisé avec cuisine à quelques minutes de l'hôpital."
+        },
+        {
+          "number": "05",
+          "title": "Soins Infirmiers Post-Opératoires Évalués",
+          "description": "Faites appel à des infirmiers diplômés, kinésithérapeutes et aides-soignants locaux sélectionnés selon leurs notes, avis vérifiés et disponibilités."
+        },
+        {
+          "number": "06",
+          "title": "Découvrir l'Inde (Bien-être & Voyage Post-Convalescence Optionnel)",
+          "description": "Pour les patients médicalement autorisés par leur médecin après récupération, des coordinateurs locaux de confiance organisent des séjours bien-être et culturels en toute sérénité."
+        }
+      ]
+    },
+    "cta": {
+      "eyebrow": "DÉMARREZ VOTRE PARCOURS AUJOURD'HUI",
+      "heading": "Prêt à faire analyser vos rapports médicaux ou à choisir un spécialiste ?",
+      "subheading": "Créez gratuitement votre compte patient pour contacter directement les hôpitaux accrédités en Inde ou parcourez l'annuaire des spécialistes.",
+      "uploadReportsBtn": "Envoyer mes Rapports Médicaux (Revue Gratuite)",
+      "findSpecialistBtn": "Trouver un Spécialiste en Inde",
+      "safetyNote": "PurnaCare ne facture aucune commission sur les soins. Tout déplacement touristique ou vol retour nécessite l'accord médical du praticien traitant."
+    }
+  },
+  "cms": {
+    "about": {
+      "headline": "Construire une communauté mondiale de santé ouverte et digne de confiance.",
+      "subheadline": "PurnaCare relie patients, médecins, hôpitaux, infirmiers et coordinateurs dans 250 pays sans frais cachés."
+    },
+    "services": {
+      "headline": "Soins spécialisés, soins infirmiers à domicile et accompagnement international.",
+      "subheadline": "Découvrez les services cliniques, hospitaliers et de rééducation avec transparence tarifaire."
+    },
+    "roles": {
+      "headline": "11 rôles de santé et d'accompagnement réunis sur un même réseau.",
+      "subheadline": "Inscrivez-vous gratuitement avec un profil adapté à votre profession."
+    },
+    "howItWorks": {
+      "headline": "De l'inscription gratuite à la mise en relation médicale directe.",
+      "subheadline": "Créez votre compte, vérifiez votre e-mail, connectez-vous avec OTP 2FA et complétez votre profil par étapes."
+    },
+    "faq": {
+      "headline": "Questions Fréquentes",
+      "subheadline": "Réponses claires sur la gratuité, la confidentialité, les soins en Inde et la sécurité 2FA."
+    },
+    "safety": {
+      "headline": "Guide de Sécurité et de Vérification des Qualifications",
+      "subheadline": "Six vérifications essentielles avant d'engager un professionnel de santé ou d'aide à domicile."
+    },
+    "contact": {
+      "headline": "Contacter l'Équipe Communautaire PurnaCare",
+      "subheadline": "Besoin d'aide pour votre compte ou un parcours de soins en Inde ? Écrivez-nous."
+    },
+    "privacy": {
+      "headline": "Politique de Confidentialité",
+      "subheadline": "Protection des données, masquage du numéro mobile par défaut et double authentification OTP."
+    },
+    "terms": {
+      "headline": "Conditions d'Utilisation",
+      "subheadline": "Charte communautaire, transparence des qualifications déclarées et avertissement d'urgence médicale."
+    }
+  }
+}

@@ -1,0 +1,355 @@
+{
+  "meta": {
+    "localeCode": "nl",
+    "htmlLang": "nl",
+    "hreflang": "nl",
+    "dir": "ltr",
+    "nativeName": "Nederlands",
+    "englishName": "Dutch",
+    "countryName": "Nederland",
+    "siteTitle": "PurnaCare — Betrouwbaar Wereldwijd Zorg- en Behandelnetwerk",
+    "siteTagline": "Wereldwijd Netwerk voor Zorg & Herstel",
+    "announcement": "Sluit u aan bij artsen, ziekenhuizen en gezinnen in 250 landen — 100% Gratis · 0% Commissie · 2FA-beveiligd."
+  },
+  "banner": {
+    "suggestionTemplate": "Het lijkt erop dat uw voorkeur uitgaat naar Nederlands. Overschakelen naar {language}?",
+    "switchYes": "Ja, schakel over naar {language}",
+    "stayCurrent": "Blijf in {current}"
+  },
+  "nav": {
+    "home": "Home",
+    "findCare": "Zorg vinden",
+    "treatmentInIndia": "Behandeling in India",
+    "services": "Zorg & Diensten",
+    "allServices": "Alle Zorgdiensten",
+    "communityRoles": "Community-rollen",
+    "about": "Over ons",
+    "howItWorks": "Hoe het werkt",
+    "faq": "Veelgestelde vragen",
+    "safety": "Veiligheids- & Verificatiegids",
+    "contact": "Contact",
+    "privacy": "Privacyverklaring",
+    "terms": "Gebruiksvoorwaarden",
+    "signIn": "Inloggen",
+    "joinFree": "Gratis registreren",
+    "dashboard": "Dashboard",
+    "profile": "Profiel",
+    "signOut": "Uitloggen",
+    "languageLabel": "Taal",
+    "footerPlatform": "Platform",
+    "footerCare": "Zorg & Behandeling in India",
+    "footerTrust": "Vertrouwen & Toegang",
+    "emergencyDisclaimer": "Informatieve zorggids — geen spoedeisende hulpdienst. Bel bij een medisch noodgeval direct het lokale noodnummer."
+  },
+  "roles": {
+    "PATIENT": "Patiënt / Familie",
+    "HOSPITAL": "Ziekenhuis / Kliniek",
+    "DOCTOR": "Arts / Specialist",
+    "NURSE": "Geregistreerd Verpleegkundige",
+    "CAREGIVER": "Thuiszorgmedewerker",
+    "PHYSIOTHERAPIST": "Fysiotherapeut",
+    "MEDICAL_TOURISM_FACILITATOR": "Internationale Zorgcoördinator",
+    "TRAVEL_AGENCY": "Medisch Reisbureau",
+    "HOTEL": "Herstelhotel / Appartement",
+    "AMBULANCE": "Patiëntenvervoer / Ambulance",
+    "VOLUNTEER": "Zorgvrijwilliger"
+  },
+  "home": {
+    "badge": "100% Gratis Zorggemeenschap · Nul Commissie",
+    "eyebrow": "BETROUWBAAR INTERNATIONAAL ZORGNETWERK",
+    "headline": "Kom rechtstreeks in contact met betrouwbare artsen, ziekenhuizen, verpleegkundigen en herstelzorg wereldwijd.",
+    "subheadline": "Vind specialisten in 250 landen, plan complete behandeling en nazorg in India of elders en behoud volledige privacycontrole over uw telefoonnummer.",
+    "primaryCta": "Gratis Account Aanmaken",
+    "secondaryCta": "Behandeling in India Gids",
+    "trustFree": "Altijd 100% Gratis",
+    "trustPrivacy": "Gemaskeerd Telefoonnummer",
+    "trust2fa": "2-Staps E-mail OTP",
+    "photoCaption": "Vertrouwd in 250 Landen & 11 Zorgrollen",
+    "zeroCommission": "0% Commissie Netwerk",
+    "searchTitle": "Wereldwijde Zorggids",
+    "countriesLabel": "Landen",
+    "citiesLabel": "Steden",
+    "allRoles": "Alle Zorg- & Herstelrollen",
+    "searchPlaceholder": "Specialisme, arts, ziekenhuis of stad (bijv. Cardiology, New Delhi, Bengaluru)…",
+    "searchBtn": "Zoek Zorg",
+    "popularLabel": "Populaire zoekopdrachten:",
+    "hubsLabel": "Actieve zorgcentra:",
+    "featuredEyebrow": "WERELDWIJD ZORGNETWERK",
+    "featuredHeading": "Ontmoet specialisten, ziekenhuizen en internationale zorgcoördinatoren",
+    "featuredSubheading": "Bekijk echte profielen met specialismen, klinische ervaring en geverifieerde patiëntbeoordelingen.",
+    "exploreAllBtn": "Bekijk Alle Profielen",
+    "listProfileBtn": "Uw Profiel Gratis Toevoegen",
+    "featuredBadge": "Uitgelicht",
+    "adminCheckedBadge": "Zelfverklaard · Admin-gecontroleerd",
+    "selfDeclaredBadge": "Zelfverklaard",
+    "viewBtn": "Bekijk profiel",
+    "yrsExp": "jr. erv.",
+    "newBadge": "Nieuw",
+    "storiesEyebrow": "VERHALEN UIT DE COMMUNITY",
+    "storiesHeading": "Echte ervaringen van gezinnen en internationale patiënten",
+    "joinBannerBadge": "Open Wereldwijd Zorgnetwerk",
+    "joinBannerHeading": "Sluit Gratis aan bij PurnaCare — Voor Patiënten én Zorgverleners",
+    "joinBannerSubheading": "Geen betaalde posities, geen tussenpersonen en volledige privacybescherming met tweestaps-OTP.",
+    "joinPatientBtn": "Aanmelden als Patiënt of Familie (Gratis)",
+    "joinProviderBtn": "Aanmelden als Arts, Verpleegkundige of Ziekenhuis"
+  },
+  "directory": {
+    "title": "Wereldwijde Gids voor Zorg en Herstel",
+    "subtitle": "Zoek artsen, geaccrediteerde ziekenhuizen, verpleegkundigen, fysiotherapeuten en coördinatoren op stad, specialisme, ervaring en beoordeling.",
+    "searchResultsFor": "Zorggidsresultaten voor \"{query}\"",
+    "searchPlaceholder": "Zoek stad, ziekenhuis, specialist of vakgebied (bijv. New Delhi, Cardiology)…",
+    "searchBtn": "Zoeken",
+    "clearFilters": "Filters wissen",
+    "allRoles": "Alle rollen",
+    "countryLabel": "Land",
+    "stateLabel": "Provincie / Staat",
+    "districtLabel": "District",
+    "cityLabel": "Stad",
+    "experienceLabel": "Ervaring",
+    "anyExperience": "Alle ervaring",
+    "ratingLabel": "Minimale score",
+    "anyRating": "Alle scores",
+    "sortLabel": "Sorteren op",
+    "sortFeatured": "Uitgelicht & Hoogst Beoordeeld",
+    "sortRating": "Hoogste Score",
+    "sortExperience": "Meeste Ervaring",
+    "sortNewest": "Nieuwste Leden",
+    "profilesFound": "{count} zorgprofielen gevonden",
+    "signInForFull": "Log in voor volledig profiel →",
+    "viewFullProfile": "Volledig profiel bekijken →",
+    "translateTo": "Vertaal naar {language}",
+    "translating": "Profiel vertalen…",
+    "showOriginal": "Toon origineel ({language})",
+    "translatedBadge": "Vertaald naar {language}",
+    "cachedBadge": "Directe cache-vertaling",
+    "originalLanguageNote": "Profiel geschreven in {language}",
+    "loginGateTitle": "Log in om volledige kwalificaties, beschermde contactopties en reviews te bekijken",
+    "loginGateSubtitle": "Gratis inloggen beschermt zorgverleners en ontgrendelt directe aanvragen en favorieten.",
+    "reviewsTitle": "Patiënt- & Communitybeoordelingen",
+    "sendEnquiryBtn": "Stuur Directe Zorgaanvraag",
+    "saveShortlist": "Opslaan in Favorieten",
+    "savedShortlist": "Opgeslagen in Favorieten",
+    "keywordLabel": "Trefwoord / Naam / Specialisme",
+    "keywordPlaceholder": "bijv. Cardiologie, Prakriya Hospital, New Delhi, gratis consult…",
+    "roleFilterLabel": "Rol / Beroep",
+    "allActiveRoles": "Alle actieve rollen",
+    "exp0_2": "0 – 2 jaar",
+    "exp3_5": "3 – 5 jaar",
+    "exp6_10": "6 – 10 jaar",
+    "exp10Plus": "10+ jaar",
+    "stars4Plus": "4+ sterren",
+    "stars3Plus": "3+ sterren",
+    "stars2Plus": "2+ sterren",
+    "stars1Plus": "1+ ster",
+    "anyCountry": "Alle landen",
+    "anyState": "Alle provincies / regio’s",
+    "anyDistrict": "Alle districten",
+    "anyCity": "Alle steden",
+    "selectCountryFirst": "Kies eerst een land",
+    "selectStateFirst": "Kies eerst een provincie",
+    "customCityPlaceholder": "Of typ een eigen stad / plaats…",
+    "typeToSearch": "Typ om te zoeken…",
+    "noMatches": "Geen resultaten",
+    "otherOption": "Anders",
+    "noProfilesTitle": "Geen overeenkomende profielen gevonden",
+    "noProfilesSubtitle": "Verruim uw filters voor locatie, rol, ervaring of beoordeling.",
+    "yrsExperienceCard": "{years}+ jaar ervaring",
+    "prevPage": "← Vorige",
+    "nextPage": "Volgende →",
+    "pageOf": "Pagina {page} van {total}",
+    "loginRequiredSearchTitle": "Inloggen vereist om de zorggids te doorzoeken",
+    "loginRequiredSearchSub": "Zoeken is momenteel beperkt tot geverifieerde ingelogde leden.",
+    "cmsMatchesTitle": "Zorggidsen & pagina’s voor \"{query}\"",
+    "cmsMatchesSubtitle": "Dynamische artikelen en ziekenhuistabellen uit de CMS-database",
+    "openSectionBtn": "Sectie openen →"
+  },
+  "treatmentIndia": {
+    "metaTitle": "Behandeling in India — Geaccrediteerde Ziekenhuizen, Specialisten & Volledige Nazorg",
+    "metaDescription": "Plan naadloze medische behandeling en herstelzorg in India: gratis of prioritaire dossierbeoordeling, officiële uitnodiging voor Medisch Visum, voordelige vluchten, geverifieerde verblijven en beoordeelde thuisverpleging.",
+    "hero": {
+      "badge": "Volledige Begeleiding voor Internationale Patiënten · Geen Platformopslag",
+      "eyebrow": "MEDISCHE ZORG & HERSTEL IN INDIA",
+      "headline": "Medische topzorg in India, begeleid vanaf het eerste advies tot volledig herstel.",
+      "subheadline": "Rechtstreeks contact met vooraanstaande geaccrediteerde ziekenhuizen en internationaal opgeleide specialisten in India — met transparante rapportbeoordeling, officiële medische visumbrief, herstelverblijven en beoordeelde verpleging.",
+      "uploadCta": "Medische Rapporten Uploaden (Gratis Beoordeling)",
+      "findSpecialistCta": "Vind een Specialist in India",
+      "stats": [
+        {
+          "value": "60–80%",
+          "label": "Gemiddelde besparing t.o.v. westerse privéklinieken"
+        },
+        {
+          "value": "0 Wachttijd",
+          "label": "Directe planning van diagnostiek & operaties"
+        },
+        {
+          "value": "JCI / NABH",
+          "label": "Internationaal geaccrediteerde topziekenhuizen"
+        },
+        {
+          "value": "6 Stappen",
+          "label": "Begeleid traject van consult tot nazorg"
+        }
+      ]
+    },
+    "whyIndia": {
+      "eyebrow": "WAAROM PATIËNTEN KIEZEN VOOR BEHANDELING IN INDIA",
+      "heading": "Klinische topkwaliteit gecombineerd met persoonlijke en betaalbare nazorg",
+      "subheading": "Patiënten uit meer dan 120 landen reizen jaarlijks naar New Delhi, Bengaluru, Chennai, Mumbai, Hyderabad, Kochi en Chandigarh.",
+      "items": [
+        {
+          "title": "Geaccrediteerde Topziekenhuizen",
+          "description": "JCI- en NABH-erkende medische centra met robotchirurgie, hybride hartkatheterisatiekamers, protonentherapie en internationale patiëntenbalies."
+        },
+        {
+          "title": "Internationaal Opgeleide Specialisten",
+          "description": "Ervaren medisch specialisten opgeleid in India, het VK, de VS, Duitsland en Singapore in cardiologie, orthopedie, oncologie, neurochirurgie en transplantaties."
+        },
+        {
+          "title": "Geen Wachtlijsten",
+          "description": "Directe diagnostiek en operatieplanning binnen enkele dagen na aankomst in plaats van maanden wachten."
+        },
+        {
+          "title": "Transparante & Betaalbare Tarieven",
+          "description": "Duidelijke schriftelijke kostenramingen vooraf — doorgaans 60% tot 80% voordeliger zonder platformcommissie."
+        },
+        {
+          "title": "Persoonlijke Postoperatieve Herstelzorg",
+          "description": "IC-opgeleide verpleegkundigen, fysiotherapeuten en zorgverleners begeleiden uw herstel veilig vóór uw terugvlucht."
+        }
+      ]
+    },
+    "consultationGuide": {
+      "eyebrow": "STAP 1 TOEGELICHT · TRANSPARANTE CONSULTOPTIES",
+      "heading": "Gratis vs. Prioritaire Betaalde Videoconsulten & Medische Dossierbeoordelingen",
+      "subheading": "Dien uw medische verslagen in voor een gratis eerste screening of boek een uitgebreide betaalde second opinion rechtstreeks bij een afdelingshoofd.",
+      "filterAll": "Alle Opties",
+      "filterFree": "Gratis Evaluaties",
+      "filterPaid": "Prioritaire Betaalde Consulten",
+      "colService": "Consultvorm",
+      "colTier": "Tarief",
+      "colTurnaround": "Doorlooptijd",
+      "colIncludes": "Inbegrepen",
+      "colBestFor": "Geschikt Voor",
+      "freeBadge": "GRATIS",
+      "paidBadge": "DIRECTE BETALING ZIEKENHUIS / ARTS",
+      "options": [
+        {
+          "kind": "free",
+          "service": "Gratis Eerste Beoordeling Medische Rapporten",
+          "tier": "Gratis ($0)",
+          "turnaround": "24 – 48 uur",
+          "includes": "Eerste medische geschiktheidscheck, indicatief behandelplan, geschatte opnameduur en kostenindicatie.",
+          "bestFor": "Ziekenhuizen vergelijken en het totale behandelbudget inschatten."
+        },
+        {
+          "kind": "paid",
+          "service": "Prioritaire Schriftelijke Second Opinion door Specialist",
+          "tier": "Betaald (ca. $40 – $120)",
+          "turnaround": "Zelfde dag / Binnen 24 uur",
+          "includes": "Diepgaande schriftelijke beoordeling van MRI/CT/angiogram/biopsie door een senior specialist inclusief behandelalternatieven.",
+          "bestFor": "Complexe cardiologische, oncologische, orthopedische of transplantatiedossiers."
+        },
+        {
+          "kind": "free",
+          "service": "Oriënterend Videogesprek Internationale Balie",
+          "tier": "Gratis ($0)",
+          "turnaround": "Binnen 24 uur gepland",
+          "includes": "15 minuten videogesprek over opnameproces, tolkondersteuning en medische visumdocumenten.",
+          "bestFor": "Patiënten en begeleiders die hun eerste medische reis plannen."
+        },
+        {
+          "kind": "paid",
+          "service": "1-op-1 Live Videoconsult met Behandelend Specialist",
+          "tier": "Betaald (ca. $30 – $100)",
+          "turnaround": "Gereserveerd tijdslot",
+          "includes": "30 minuten rechtstreeks videogesprek met uw chirurg of specialist, vragenronde met familie en ondertekende samenvatting.",
+          "bestFor": "Definitieve keuze van uw specialist en voorbereiding vóór vertrek."
+        }
+      ]
+    },
+    "journey": {
+      "eyebrow": "HET PATIËNTENTRAJECT IN 6 STAPPEN",
+      "heading": "Uw behandeling en herstel in India stap voor stap",
+      "subheading": "Elke fase — van dossierbeoordeling thuis tot veilig herstel — helder en transparant geregeld.",
+      "steps": [
+        {
+          "number": "01",
+          "title": "Arts- & Ziekenhuisconsult",
+          "description": "Neem rechtstreeks contact op met topspecialisten. Kies tussen een gratis eerste rapportbeoordeling of een prioritair betaald videoconsult voor een second opinion."
+        },
+        {
+          "number": "02",
+          "title": "Officiële Uitnodigingsbrief Medisch Visum",
+          "description": "Zodra het behandelplan vaststaat, verstrekt het ziekenhuis de officiële Medical Visa Invitation Letter (MED en begeleider MED-X) voor vlotte visumgoedkeuring."
+        },
+        {
+          "number": "03",
+          "title": "Voordelige Internationale Vluchten & Reizen",
+          "description": "Boek internationale vluchten via gespecialiseerde medische reisdesks tegen lagere tarieven dan standaard reisportalen, met flexibele wijzigingsopties en rolstoelassistentie."
+        },
+        {
+          "number": "04",
+          "title": "Geverifieerde Hotels & Herstelappartementen",
+          "description": "Reserveer via betrouwbare verblijfspartners rustige, rolstoeltoegankelijke hotels of serviceappartementen vlak bij het ziekenhuis."
+        },
+        {
+          "number": "05",
+          "title": "Beoordeelde Postoperatieve Verpleegkundige Zorg",
+          "description": "Schakel lokale geregistreerde verpleegkundigen, fysiotherapeuten en zorgverleners in met transparante beoordelingen, reviews en beschikbaarheid."
+        },
+        {
+          "number": "06",
+          "title": "Ontdek India (Optionele Wellness- & Herstelreis)",
+          "description": "Voor patiënten die na herstel medisch zijn vrijgegeven door hun arts, organiseren betrouwbare lokale coördinatoren veilige wellness- en erfgoedbezoeken."
+        }
+      ]
+    },
+    "cta": {
+      "eyebrow": "START VANDAAG MET UW ZORGPLAN",
+      "heading": "Klaar voor een gratis dossierbeoordeling of het vinden van een specialist?",
+      "subheading": "Maak gratis een patiëntaccount aan om rapporten te delen met geaccrediteerde ziekenhuizen in India of bekijk direct de zorggids.",
+      "uploadReportsBtn": "Medische Rapporten Uploaden (Gratis Review)",
+      "findSpecialistBtn": "Zoek een Specialist in India",
+      "safetyNote": "PurnaCare rekent nooit commissies op medische zorg. Reizen na behandeling gebeurt uitsluitend na goedkeuring van uw behandelend arts."
+    }
+  },
+  "cms": {
+    "about": {
+      "headline": "Een open, betrouwbare wereldwijde zorggemeenschap.",
+      "subheadline": "PurnaCare verbindt patiënten, artsen, ziekenhuizen en verpleegkundigen in 250 landen zonder betaalmuren."
+    },
+    "services": {
+      "headline": "Specialistische zorg, thuisverpleging & internationale herstelbegeleiding.",
+      "subheadline": "Ontdek klinische diensten en optionele richtprijzen."
+    },
+    "roles": {
+      "headline": "11 zorg- en begeleidingsrollen in één verbonden netwerk.",
+      "subheadline": "Gratis lidmaatschap met profielvelden op maat."
+    },
+    "howItWorks": {
+      "headline": "Van gratis registratie tot rechtstreeks medisch contact.",
+      "subheadline": "Registreer in 60 seconden, verifieer uw e-mail, log in met 2FA-OTP en vul uw stapsgewijze profiel in."
+    },
+    "faq": {
+      "headline": "Veelgestelde Vragen",
+      "subheadline": "Heldere antwoorden over gratis deelname, privacy, Behandeling in India en 2FA-beveiliging."
+    },
+    "safety": {
+      "headline": "Veiligheids- & Zelfverificatiegids",
+      "subheadline": "Zes praktische veiligheidschecks vóór het inschakelen van medische of thuiszorg."
+    },
+    "contact": {
+      "headline": "Contact met PurnaCare",
+      "subheadline": "Vragen over uw account of internationale patiëntenzorg? Neem contact op."
+    },
+    "privacy": {
+      "headline": "Privacyverklaring",
+      "subheadline": "Standaard gemaskeerd telefoonnummer en tweestaps-OTP per e-mail."
+    },
+    "terms": {
+      "headline": "Gebruiksvoorwaarden",
+      "subheadline": "Communityrichtlijnen, eerlijke kwalificatievermelding en spoeddisclaimer."
+    }
+  }
+}

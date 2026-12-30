@@ -2,7 +2,6 @@
 
 import { Suspense, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { SiteHeader } from '@/components/SiteHeader';
 import { api } from '@/lib/api';
 
 function CheckEmailContent() {
@@ -50,8 +49,7 @@ function CheckEmailContent() {
 
 export default function CheckEmailPage() {
   return (
-    <main>
-      <SiteHeader />
+    <main className="px-4 pb-16">
       <Suspense>
         <CheckEmailContent />
       </Suspense>

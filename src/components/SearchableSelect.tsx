@@ -1,52 +1,79 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useLocale } from '@/components/i18n/LocaleProvider';
 
 export type SearchOption = {
   value: string;
   label: string;
+  searchText?: string;
+  iconUrl?: string | null;
 };
 
 type Props = {
-  label: string;
+  label?: string;
+  ariaLabel?: string;
   value: string;
   options: SearchOption[];
   placeholder?: string;
+  searchPlaceholder?: string;
+  noMatchesLabel?: string;
   required?: boolean;
   disabled?: boolean;
   allowOther?: boolean;
   otherLabel?: string;
+  compactTriggerLabel?: string;
+  dropdownWidthClass?: string;
   onChange: (value: string) => void;
   onSearch?: (query: string) => void;
 };
 
 export function SearchableSelect({
   label,
+  ariaLabel,
   value,
   options,
-  placeholder = 'Search and select',
+  placeholder,
+  searchPlaceholder,
+  noMatchesLabel,
   required,
   disabled,
   allowOther,
-  otherLabel = 'Other',
+  otherLabel,
+  compactTriggerLabel,
+  dropdownWidthClass = 'w-full',
   onChange,
   onSearch,
 }: Props) {
+  const { t } = useLocale();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const rootRef = useRef<HTMLDivElement>(null);
 
+  const resolvedPlaceholder = placeholder || t.directory.typeToSearch;
+  const resolvedSearchPlaceholder =
+    searchPlaceholder || t.directory.typeToSearch;
+  const resolvedNoMatches = noMatchesLabel || t.directory.noMatches;
+  const resolvedOther = otherLabel || t.directory.otherOption;
+
   const selected = options.find((option) => option.value === value);
   const display =
-    value === 'OTHER' ? otherLabel : selected?.label || (value ? value : '');
+    value === 'OTHER'
+      ? resolvedOther
+      : compactTriggerLabel || selected?.label || (value ? value : '');
 
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
     const list = needle
-      ? options.filter((option) => option.label.toLowerCase().includes(needle))
+      ? options.filter((option) => {
+          const hay = `${option.label} ${option.searchText || ''}`.toLowerCase();
+          return hay.includes(needle);
+        })
       : options;
-    return allowOther ? [...list, { value: 'OTHER', label: otherLabel }] : list;
-  }, [allowOther, options, otherLabel, query]);
+    return allowOther
+      ? [...list, { value: 'OTHER', label: resolvedOther }]
+      : list;
+  }, [allowOther, options, resolvedOther, query]);
 
   useEffect(() => {
     function onDocClick(event: MouseEvent) {
@@ -60,31 +87,55 @@ export function SearchableSelect({
 
   return (
     <div ref={rootRef} className="relative block text-sm">
-      <span>
-        {label}
-        {required ? ' *' : ''}
-      </span>
+      {label ? (
+        <span>
+          {label}
+          {required ? ' *' : ''}
+        </span>
+      ) : null}
       <button
         type="button"
+        aria-label={ariaLabel || label || resolvedPlaceholder}
         disabled={disabled}
-        className="mt-1 flex w-full items-center justify-between rounded-lg border bg-white px-3 py-2 text-left disabled:opacity-50"
+        className={`${label ? 'mt-1 ' : ''}flex w-full items-center justify-between gap-2 rounded-lg border bg-white px-3 py-2 text-left disabled:opacity-50`}
+        style={{ borderColor: 'var(--cms-border)' }}
         onClick={() => {
           if (disabled) return;
           setOpen((current) => !current);
           setQuery('');
         }}
       >
-        <span className={display ? '' : 'text-[var(--muted)]'}>
-          {display || placeholder}
+        <span
+          className={`flex min-w-0 items-center gap-2 truncate ${
+            display ? '' : 'text-[var(--muted)]'
+          }`}
+        >
+          {selected?.iconUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={selected.iconUrl}
+              alt=""
+              width={20}
+              height={15}
+              className="h-[15px] w-5 shrink-0 rounded-[2px] border border-slate-200 object-cover"
+            />
+          ) : null}
+          <span className="truncate">{display || resolvedPlaceholder}</span>
         </span>
-        <span aria-hidden>▾</span>
+        <span aria-hidden className="shrink-0">
+          ▾
+        </span>
       </button>
       {open ? (
-        <div className="absolute z-20 mt-1 w-full rounded-lg border bg-white shadow-lg">
+        <div
+          className={`absolute start-0 z-30 mt-1 ${dropdownWidthClass} rounded-lg border bg-white shadow-xl`}
+          style={{ borderColor: 'var(--cms-border)' }}
+        >
           <input
             autoFocus
             className="w-full border-b px-3 py-2 outline-none"
-            placeholder="Type to search"
+            style={{ borderColor: 'var(--cms-border)' }}
+            placeholder={resolvedSearchPlaceholder}
             value={query}
             onChange={(event) => {
               setQuery(event.target.value);
@@ -93,14 +144,16 @@ export function SearchableSelect({
           />
           <ul className="max-h-56 overflow-auto py-1">
             {filtered.length === 0 ? (
-              <li className="px-3 py-2 text-[var(--muted)]">No matches</li>
+              <li className="px-3 py-2 text-[var(--muted)]">
+                {resolvedNoMatches}
+              </li>
             ) : (
               filtered.map((option) => (
                 <li key={option.value}>
                   <button
                     type="button"
-                    className={`w-full px-3 py-2 text-left hover:bg-[var(--bg)] ${
-                      option.value === value ? 'bg-[var(--bg)]' : ''
+                    className={`flex w-full items-center gap-2.5 px-3 py-2 text-left hover:bg-[var(--bg)] ${
+                      option.value === value ? 'bg-[var(--bg)] font-semibold' : ''
                     }`}
                     onClick={() => {
                       onChange(option.value);
@@ -108,7 +161,17 @@ export function SearchableSelect({
                       setQuery('');
                     }}
                   >
-                    {option.label}
+                    {option.iconUrl ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={option.iconUrl}
+                        alt=""
+                        width={20}
+                        height={15}
+                        className="h-[15px] w-5 shrink-0 rounded-[2px] border border-slate-200 object-cover"
+                      />
+                    ) : null}
+                    <span className="truncate">{option.label}</span>
                   </button>
                 </li>
               ))

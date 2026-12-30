@@ -1,0 +1,355 @@
+{
+  "meta": {
+    "localeCode": "en",
+    "htmlLang": "en",
+    "hreflang": "en",
+    "dir": "ltr",
+    "nativeName": "English",
+    "englishName": "English",
+    "countryName": "an English-speaking region",
+    "siteTitle": "PurnaCare — Trusted Global Healthcare & International Treatment Community",
+    "siteTagline": "Global Healthcare & Recovery Network",
+    "announcement": "Join clinicians, hospitals & families across 250 countries — 100% Free Forever · 0% Commission · Protected by 2FA."
+  },
+  "banner": {
+    "suggestionTemplate": "It looks like you're in {country}. Switch to {language}?",
+    "switchYes": "Yes, switch to {language}",
+    "stayCurrent": "Stay in {current}"
+  },
+  "nav": {
+    "home": "Home",
+    "findCare": "Find Care",
+    "treatmentInIndia": "Treatment in India",
+    "services": "Care & Services",
+    "allServices": "All Care Services",
+    "communityRoles": "Community Roles",
+    "about": "About",
+    "howItWorks": "How It Works",
+    "faq": "FAQ",
+    "safety": "Safety & Verification Guide",
+    "contact": "Contact",
+    "privacy": "Privacy Notice",
+    "terms": "Terms of Use",
+    "signIn": "Sign in",
+    "joinFree": "Join Free",
+    "dashboard": "Dashboard",
+    "profile": "Profile",
+    "signOut": "Sign out",
+    "languageLabel": "Language",
+    "footerPlatform": "Platform",
+    "footerCare": "Care & International Treatment",
+    "footerTrust": "Trust & Access",
+    "emergencyDisclaimer": "Informational healthcare directory — not an emergency medical service. In a medical emergency, call your local emergency number immediately."
+  },
+  "roles": {
+    "PATIENT": "Patient / Family",
+    "HOSPITAL": "Hospital / Clinic",
+    "DOCTOR": "Doctor / Specialist",
+    "NURSE": "Registered Nurse",
+    "CAREGIVER": "Home Caregiver",
+    "PHYSIOTHERAPIST": "Physiotherapist",
+    "MEDICAL_TOURISM_FACILITATOR": "International Care Coordinator",
+    "TRAVEL_AGENCY": "Medical Travel Desk",
+    "HOTEL": "Recovery Stay / Hotel",
+    "AMBULANCE": "Patient Transport / Ambulance",
+    "VOLUNTEER": "Healthcare Volunteer"
+  },
+  "home": {
+    "badge": "100% Free Healthcare Community · Zero Commission",
+    "eyebrow": "TRUSTED INTERNATIONAL HEALTHCARE NETWORK",
+    "headline": "Connect directly with trusted doctors, hospitals, nurses & recovery care worldwide.",
+    "subheadline": "Discover specialists across 250 countries, plan end-to-end treatment and recovery in India or abroad, and control your contact privacy at every step.",
+    "primaryCta": "Create Free Account",
+    "secondaryCta": "Treatment in India Guide",
+    "trustFree": "100% Free Forever",
+    "trustPrivacy": "Masked Phone Privacy",
+    "trust2fa": "2-Step Email OTP Security",
+    "photoCaption": "Trusted Across 250 Countries & 11 Care Roles",
+    "zeroCommission": "0% Commission Network",
+    "searchTitle": "Live Global Care Directory",
+    "countriesLabel": "Countries",
+    "citiesLabel": "Cities",
+    "allRoles": "All Healthcare & Recovery Roles",
+    "searchPlaceholder": "Specialty, clinician, or city (e.g., Cardiology, New Delhi, Bengaluru)…",
+    "searchBtn": "Search Global Care",
+    "popularLabel": "Popular searches:",
+    "hubsLabel": "Active Care Hubs:",
+    "featuredEyebrow": "GLOBAL CARE NETWORK",
+    "featuredHeading": "Meet specialists, hospitals & care coordinators across borders",
+    "featuredSubheading": "Browse verified community profiles with transparent specialties, clinical experience, and patient ratings.",
+    "exploreAllBtn": "Explore All Profiles",
+    "listProfileBtn": "List Your Profile Free",
+    "featuredBadge": "Featured",
+    "adminCheckedBadge": "Self-Declared · Admin Checked",
+    "selfDeclaredBadge": "Self-Declared",
+    "viewBtn": "View Profile",
+    "yrsExp": "yrs exp",
+    "newBadge": "New",
+    "storiesEyebrow": "TRUSTED COMMUNITY STORIES",
+    "storiesHeading": "Real experiences from families & international patients",
+    "joinBannerBadge": "Open Global Healthcare Networking",
+    "joinBannerHeading": "Join PurnaCare Free — Whether You Seek Care or Deliver Care",
+    "joinBannerSubheading": "No pay-to-rank listings, no lead-selling middlemen, and full privacy control over your phone number—protected by Two-Factor Email OTP.",
+    "joinPatientBtn": "Join as Patient or Family (Free)",
+    "joinProviderBtn": "Join as Doctor, Nurse, Hospital or Partner"
+  },
+  "directory": {
+    "title": "Global Healthcare & Recovery Directory",
+    "subtitle": "Search doctors, accredited hospitals, registered nurses, physiotherapists, and recovery coordinators by city, specialty, experience, and rating.",
+    "searchResultsFor": "Healthcare Directory Results for \"{query}\"",
+    "searchPlaceholder": "Search city, hospital, clinician, or specialty (e.g., New Delhi, Cardiology)…",
+    "searchBtn": "Search Care",
+    "clearFilters": "Reset all filters",
+    "allRoles": "All Roles",
+    "countryLabel": "Country",
+    "stateLabel": "State / Province",
+    "districtLabel": "District",
+    "cityLabel": "City",
+    "experienceLabel": "Experience",
+    "anyExperience": "Any experience",
+    "ratingLabel": "Minimum rating",
+    "anyRating": "Any rating",
+    "sortLabel": "Sort by",
+    "sortFeatured": "Featured & Highest Rated",
+    "sortRating": "Highest Rating",
+    "sortExperience": "Most Experienced",
+    "sortNewest": "Recently Joined",
+    "profilesFound": "{count} healthcare profiles found",
+    "signInForFull": "Sign in for full profile →",
+    "viewFullProfile": "View Full Profile →",
+    "translateTo": "Translate to {language}",
+    "translating": "Translating profile…",
+    "showOriginal": "Show Original ({language})",
+    "translatedBadge": "Translated to {language}",
+    "cachedBadge": "Instant Cached Translation",
+    "originalLanguageNote": "Profile written in {language}",
+    "loginGateTitle": "Sign in to view full clinical details, contact options & verified reviews",
+    "loginGateSubtitle": "Free member login protects clinician privacy and unlocks direct enquiries, shortlists, and community reviews.",
+    "reviewsTitle": "Patient & Community Reviews",
+    "sendEnquiryBtn": "Send Direct Care Enquiry",
+    "saveShortlist": "Save to Shortlist",
+    "savedShortlist": "Saved in Shortlist",
+    "keywordLabel": "Keyword / Name / Specialty",
+    "keywordPlaceholder": "e.g. Cardiology, Prakriya Hospital, New Delhi, free consultation…",
+    "roleFilterLabel": "Role / Profession",
+    "allActiveRoles": "All active roles",
+    "exp0_2": "0 – 2 years",
+    "exp3_5": "3 – 5 years",
+    "exp6_10": "6 – 10 years",
+    "exp10Plus": "10+ years",
+    "stars4Plus": "4+ stars",
+    "stars3Plus": "3+ stars",
+    "stars2Plus": "2+ stars",
+    "stars1Plus": "1+ star",
+    "anyCountry": "Any country",
+    "anyState": "Any state",
+    "anyDistrict": "Any district",
+    "anyCity": "Any city",
+    "selectCountryFirst": "Select country first",
+    "selectStateFirst": "Select state first",
+    "customCityPlaceholder": "Or type custom town / city…",
+    "typeToSearch": "Type to search…",
+    "noMatches": "No matches",
+    "otherOption": "Other",
+    "noProfilesTitle": "No matching profiles found",
+    "noProfilesSubtitle": "Try broadening your location, role, experience, or rating filters.",
+    "yrsExperienceCard": "{years}+ years experience",
+    "prevPage": "← Previous",
+    "nextPage": "Next →",
+    "pageOf": "Page {page} of {total}",
+    "loginRequiredSearchTitle": "Sign in required to search the directory",
+    "loginRequiredSearchSub": "Platform administrators currently restrict directory search to verified logged-in members.",
+    "cmsMatchesTitle": "Healthcare Guides & Pages Matching \"{query}\"",
+    "cmsMatchesSubtitle": "Dynamic articles and hospital tables from the PurnaCare CMS database",
+    "openSectionBtn": "View Guide Section →"
+  },
+  "treatmentIndia": {
+    "metaTitle": "Treatment in India — Accredited Hospitals, Specialists & End-to-End Recovery Care",
+    "metaDescription": "Plan seamless medical treatment and post-discharge nursing recovery in India: free or priority report reviews, official Medical Visa invitations, discounted flights, verified stays, and rated nursing care.",
+    "hero": {
+      "badge": "End-to-End International Patient Support · Zero Platform Markup",
+      "eyebrow": "HEALTHCARE & RECOVERY IN INDIA",
+      "headline": "World-class medical treatment in India, supported from first opinion to full recovery.",
+      "subheadline": "Connect directly with India's leading accredited hospitals and internationally trained specialists—with transparent report reviews, official Medical Visa invitations, recovery stays, and rated bedside nursing.",
+      "uploadCta": "Upload Medical Reports for Free Review",
+      "findSpecialistCta": "Find a Specialist in India",
+      "stats": [
+        {
+          "value": "60–80%",
+          "label": "Typical treatment savings vs. US/UK tariffs"
+        },
+        {
+          "value": "0 Days",
+          "label": "Wait time for specialist surgery & diagnostics"
+        },
+        {
+          "value": "JCI / NABH",
+          "label": "Accredited tertiary hospital ecosystems"
+        },
+        {
+          "value": "6-Step",
+          "label": "Guided clinical, visa, stay & nursing care"
+        }
+      ]
+    },
+    "whyIndia": {
+      "eyebrow": "WHY INTERNATIONAL PATIENTS CHOOSE INDIA",
+      "heading": "Clinical excellence paired with compassionate, affordable recovery",
+      "subheading": "Thousands of families from over 120 countries travel to New Delhi, Bengaluru, Chennai, Mumbai, Hyderabad, Kochi, and Chandigarh each year for complex procedures.",
+      "items": [
+        {
+          "title": "World-Class Accredited Hospitals",
+          "description": "Modern JCI and NABH-accredited centers equipped with robotic surgery suites, hybrid cath labs, proton therapy, and dedicated International Patient Desks."
+        },
+        {
+          "title": "Internationally Trained Specialists",
+          "description": "Senior consultants trained across India, the UK, USA, Germany, and Singapore performing high-volume cardiac, orthopedic, oncology, neuro, and transplant procedures."
+        },
+        {
+          "title": "Zero Waiting Lists",
+          "description": "Immediate diagnostic scheduling and surgery slots within days of arrival—eliminating months-long queues for life-changing procedures."
+        },
+        {
+          "title": "Transparent & Affordable Costs",
+          "description": "Clear written treatment estimates upfront—typically 60% to 80% more affordable than Western private healthcare with zero platform commissions."
+        },
+        {
+          "title": "Personalized Post-Treatment Recovery",
+          "description": "Dedicated ICU-trained home nurses, bedside caregivers, and orthopedic/neuro physiotherapists supporting safe recuperation before your flight home."
+        }
+      ]
+    },
+    "consultationGuide": {
+      "eyebrow": "STEP 1 DEEP DIVE · TRANSPARENT CONSULTATION OPTIONS",
+      "heading": "Free vs. Priority Paid Medical Report Reviews & Video Consultations",
+      "subheading": "Choose how you want to start. Submit existing diagnostic files for a complimentary hospital case screening, or book an extended one-on-one paid second opinion directly with a department chair.",
+      "filterAll": "All Consultation Paths",
+      "filterFree": "Free Evaluation Options",
+      "filterPaid": "Priority Paid Specialist Options",
+      "colService": "Consultation Pathway",
+      "colTier": "Fee Tier",
+      "colTurnaround": "Typical Turnaround",
+      "colIncludes": "What You Receive",
+      "colBestFor": "Best Suited For",
+      "freeBadge": "FREE",
+      "paidBadge": "PAID DIRECT TO HOSPITAL / DOCTOR",
+      "options": [
+        {
+          "kind": "free",
+          "service": "Initial Medical Report Review",
+          "tier": "Free ($0)",
+          "turnaround": "24 – 48 hours",
+          "includes": "Preliminary clinical eligibility check, indicative treatment plan, estimated hospital stay duration, and ballpark package range.",
+          "bestFor": "Patients comparing hospitals and estimating overall treatment & travel budgets."
+        },
+        {
+          "kind": "paid",
+          "service": "Priority Specialist Written Second Opinion",
+          "tier": "Paid (Indicative $40 – $120)",
+          "turnaround": "Same day / Within 24 hours",
+          "includes": "Detailed written review of MRI/CT/angiogram/biopsy by a named senior consultant with alternative surgical vs. non-surgical options.",
+          "bestFor": "Complex cardiac, oncology, spine, or transplant cases needing an authoritative second opinion."
+        },
+        {
+          "kind": "free",
+          "service": "Introductory Care Coordinator Video Call",
+          "tier": "Free ($0)",
+          "turnaround": "Scheduled within 24 hours",
+          "includes": "15-minute video walkthrough with the hospital's International Patient Desk covering logistics, interpreter support, and visa paperwork.",
+          "bestFor": "First-time international patients and family attendants planning travel."
+        },
+        {
+          "kind": "paid",
+          "service": "1-on-1 Live Specialist Video Consultation",
+          "tier": "Paid (Indicative $30 – $100)",
+          "turnaround": "Booked priority slot",
+          "includes": "30-minute live tele-consultation directly with your operating surgeon or treating physician, Q&A with family, and signed clinical summary.",
+          "bestFor": "Finalizing your surgeon and personalizing pre-travel medication preparation."
+        }
+      ]
+    },
+    "journey": {
+      "eyebrow": "COMPLETE 6-STEP INTERNATIONAL PATIENT JOURNEY",
+      "heading": "How your treatment and recovery in India works end-to-end",
+      "subheading": "Every stage—from remote report evaluation in your home country to safe discharge and optional wellness travel—is structured and transparent.",
+      "steps": [
+        {
+          "number": "01",
+          "title": "Doctor & Hospital Consultation",
+          "description": "Connect directly with leading specialists and hospital international desks. Submit medical reports for a free initial clinical screening or schedule a priority paid video second opinion."
+        },
+        {
+          "number": "02",
+          "title": "Official Medical Visa Invitation",
+          "description": "Once you select your hospital and treatment plan, the hospital issues an official Medical Visa (MED) Invitation Letter covering both the patient and accompanying family attendant (MED-X) for fast visa processing."
+        },
+        {
+          "number": "03",
+          "title": "Discounted International Flights & Travel",
+          "description": "Coordinate international flights through verified medical travel desks offering special medical fares, flexible date-change waivers, wheelchair assistance, and lower rates than standard retail travel portals."
+        },
+        {
+          "number": "04",
+          "title": "Verified Hospitality & Recovery Stays",
+          "description": "Connect with trusted hospitality coordinators to reserve quiet, wheelchair-accessible hotels or serviced recovery apartments with kitchenettes within 5–10 minutes of your hospital."
+        },
+        {
+          "number": "05",
+          "title": "Rated Post-Treatment Nursing Care",
+          "description": "Hire local registered nurses, ICU step-down staff, physiotherapists, and bedside caregivers for hotel or apartment recovery—complete with transparent community ratings, verified reviews, and shift availability."
+        },
+        {
+          "number": "06",
+          "title": "Explore India (Optional Wellness & Recovery Travel)",
+          "description": "For patients formally cleared by their treating doctor after recovery, connect with trusted local travel coordinators to safely enjoy calm wellness retreats, heritage landmarks, and rejuvenating destinations."
+        }
+      ]
+    },
+    "cta": {
+      "eyebrow": "START YOUR CARE PLAN TODAY",
+      "heading": "Ready for a free medical report review or specialist match?",
+      "subheading": "Create your free patient account to upload reports securely and message accredited hospitals in New Delhi, Bengaluru, Chennai, Mumbai, and across India—or browse specialists directly right now.",
+      "uploadReportsBtn": "Upload Medical Reports for Free Review",
+      "findSpecialistBtn": "Find a Specialist in India",
+      "safetyNote": "PurnaCare never charges patients commissions or markups. Always confirm final clinical fitness to fly with your treating physician."
+    }
+  },
+  "cms": {
+    "about": {
+      "headline": "Building an open, trusted global healthcare community.",
+      "subheadline": "PurnaCare connects patients, families, clinicians, hospitals, nurses, and recovery coordinators across 250 countries without paywalls or broker commissions."
+    },
+    "services": {
+      "headline": "Comprehensive healthcare, home nursing & international recovery support.",
+      "subheadline": "Explore clinical consultations, tertiary hospital care, post-operative nursing, rehabilitation physiotherapy, and accessible recovery stays."
+    },
+    "roles": {
+      "headline": "11 specialized healthcare and recovery roles in one connected network.",
+      "subheadline": "Choose the role that fits you best—every member joins free with tailored profile fields and full contact privacy control."
+    },
+    "howItWorks": {
+      "headline": "From free registration to trusted direct healthcare connections.",
+      "subheadline": "Register in 60 seconds, verify your email, sign in with 2FA Email OTP, and complete your guided multi-step profile."
+    },
+    "faq": {
+      "headline": "Frequently Asked Questions",
+      "subheadline": "Clear answers on free membership, contact privacy, Treatment in India, 2FA security, and community reviews."
+    },
+    "safety": {
+      "headline": "Hiring Safety & Credential Self-Verification Guide",
+      "subheadline": "Practical six-step safety checklist for verifying licenses, references, written care agreements, and emergency readiness."
+    },
+    "contact": {
+      "headline": "Contact the PurnaCare Community Desk",
+      "subheadline": "Questions about onboarding, provider profiles, or international patient pathways? Reach our support desk anytime."
+    },
+    "privacy": {
+      "headline": "Privacy Notice & Contact Protection",
+      "subheadline": "How PurnaCare safeguards your account, masks phone numbers by default, and enforces 2-step Email OTP verification."
+    },
+    "terms": {
+      "headline": "Terms of Use",
+      "subheadline": "Community standards, honest self-declared credential rules, respectful review policies, and medical emergency disclaimers."
+    }
+  }
+}

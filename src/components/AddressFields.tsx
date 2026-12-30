@@ -20,7 +20,12 @@ export type AddressValue = {
   longitude?: number | null;
 };
 
-type Country = { iso2: string; name: string; phoneCode: string };
+type Country = {
+  iso2: string;
+  name: string;
+  phoneCode: string;
+  flag?: string | null;
+};
 type Named = { id: number; name: string };
 
 type Props = {
@@ -111,7 +116,7 @@ export function AddressFields({ value, lockCountry, onChange }: Props) {
     setCities(data.cities);
   }
 
-  async function useMyLocation() {
+  async function detectMyLocation() {
     setHint('Detecting your location…');
     try {
       const { detected, coords } = await detectCurrentLocation();
@@ -156,7 +161,7 @@ export function AddressFields({ value, lockCountry, onChange }: Props) {
             Search and select country, state, district, and city. Choose Other if a value is missing.
           </p>
         </div>
-        <button type="button" className="rounded-full border px-4 py-2 text-sm" onClick={() => void useMyLocation()}>
+        <button type="button" className="rounded-full border px-4 py-2 text-sm" onClick={() => void detectMyLocation()}>
           Use my location
         </button>
       </div>
@@ -170,6 +175,8 @@ export function AddressFields({ value, lockCountry, onChange }: Props) {
           options={countries.map((country) => ({
             value: country.iso2,
             label: `${country.name} (${country.iso2}) +${country.phoneCode}`,
+            iconUrl:
+              country.flag || `/images/flags/${country.iso2.toLowerCase()}.svg`,
           }))}
           onChange={(countryCode) =>
             onChange({
