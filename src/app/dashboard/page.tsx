@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { SiteHeader } from '@/components/SiteHeader';
+import Link from 'next/link';
 import { api, SessionUser } from '@/lib/api';
 
 type CurrentPlan = {
@@ -41,6 +42,17 @@ export default function DashboardPage() {
               <p className="text-sm text-[var(--muted)]">Signed in as</p>
               <h2 className="text-2xl">{user.displayName}</h2>
               <p className="mt-2 text-sm">Roles: {user.roles.join(', ')}</p>
+              <div className="mt-3 space-y-1 text-sm">
+                {(user.profiles ?? []).map((profile) => (
+                  <p key={profile.role}>
+                    {profile.role.replaceAll('_', ' ')} profile: {profile.completenessPct}% ·{' '}
+                    {profile.status}
+                  </p>
+                ))}
+              </div>
+              <Link href="/dashboard/profile" className="mt-4 inline-block text-[var(--brand)]">
+                Complete or edit role profile
+              </Link>
             </article>
             <article className="rounded-2xl bg-white p-6 shadow-sm">
               <p className="text-sm uppercase tracking-[0.18em] text-[var(--brand)]">Current Plan: {plan.plan.code}</p>

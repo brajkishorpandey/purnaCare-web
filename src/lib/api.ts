@@ -7,6 +7,9 @@ export type SessionUser = {
   roles: string[];
   activeRole: string | null;
   currentPlan: { code: string; name: string; expiresAt: string | null } | null;
+  profiles?: Array<{ role: string; status: string; completenessPct: number }>;
+  avatarKey?: string | null;
+  profilePhotoFileId?: string | null;
 };
 
 export function getToken() {

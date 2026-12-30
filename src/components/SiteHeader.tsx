@@ -21,6 +21,7 @@ export function SiteHeader() {
           {signedIn ? (
             <>
               <Link href="/dashboard">Dashboard</Link>
+              <Link href="/dashboard/profile">Profile</Link>
               <button
                 className="rounded-full bg-[var(--brand)] px-4 py-2 text-white"
                 onClick={() => {
