@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { CmsSitePayload, safeHref } from '@/lib/cms';
 import {
   LOCALE_OPTIONS,
@@ -14,8 +15,16 @@ import {
 import { BrandMark } from './BrandMark';
 
 export function SiteFooter({ site }: { site: CmsSitePayload }) {
-  const { settings, menus, pages } = site;
-  const { locale, t, href } = useLocale();
+  const router = useRouter();
+  const {
+    locale,
+    t,
+    href,
+    site: contextSite,
+    isSiteLocalized,
+  } = useLocale();
+  const activeSite = contextSite ?? site;
+  const { settings, menus, pages } = activeSite;
 
   // Resolve localized Terms of Service & Privacy Policy bottom links directly from Admin-managed CMS pages / menus
   const legalMenuItems = menus.footer
@@ -43,25 +52,30 @@ export function SiteFooter({ site }: { site: CmsSitePayload }) {
     termsPageMatch || termsMenuMatch
       ? {
           href: termsMenuMatch?.href || `/${termsPageMatch?.slug || 'terms'}`,
-          label:
-            termsPageMatch?.title ||
-            termsMenuMatch?.label ||
-            'Terms of Service',
+          label: isSiteLocalized
+            ? termsPageMatch?.title || termsMenuMatch?.label || t.nav.terms
+            : t.nav.terms,
         }
       : null,
     privacyPageMatch || privacyMenuMatch
       ? {
           href:
             privacyMenuMatch?.href || `/${privacyPageMatch?.slug || 'privacy'}`,
-          label:
-            privacyPageMatch?.title ||
-            privacyMenuMatch?.label ||
-            'Privacy Policy',
+          label: isSiteLocalized
+            ? privacyPageMatch?.title ||
+              privacyMenuMatch?.label ||
+              t.nav.privacy
+            : t.nav.privacy,
         }
       : null,
   ].filter(Boolean) as Array<{ href: string; label: string }>;
 
-  function localizeFooterCol(_code: string, dbLabel: string) {
+  function localizeFooterCol(code: string, dbLabel: string) {
+    if (!isSiteLocalized) {
+      if (/care|service|treatment/i.test(code)) return t.nav.footerCare;
+      if (/trust|access|account|legal/i.test(code)) return t.nav.footerTrust;
+      return t.nav.footerPlatform;
+    }
     return dbLabel || t.nav.footerPlatform;
   }
 
@@ -71,6 +85,30 @@ export function SiteFooter({ site }: { site: CmsSitePayload }) {
         ? '/treatment-in-india'
         : safeHref(rawHref);
     const clean = stripLocalePrefix(normalized);
+    if (!isSiteLocalized) {
+      const instantMap: Record<string, string> = {
+        '/': t.nav.home,
+        '/directory': t.nav.findCare,
+        '/treatment-in-india': t.nav.treatmentInIndia,
+        '/care-in-india': t.nav.treatmentInIndia,
+        '/services': /all/i.test(dbLabel) ? t.nav.allServices : t.nav.services,
+        '/roles': t.nav.communityRoles,
+        '/about': t.nav.about,
+        '/how-it-works': t.nav.howItWorks,
+        '/safety': t.nav.safety,
+        '/faq': t.nav.faq,
+        '/contact': t.nav.contact,
+        '/terms': t.nav.terms,
+        '/terms-of-service': t.nav.terms,
+        '/privacy': t.nav.privacy,
+        '/privacy-policy': t.nav.privacy,
+        '/auth/sign-up': t.nav.joinFree,
+        '/auth/login': t.nav.signIn,
+      };
+      if (instantMap[clean]) {
+        return { path: clean, label: instantMap[clean] };
+      }
+    }
     return {
       path: clean,
       label: (dbLabel || '').replace(
@@ -101,7 +139,8 @@ export function SiteFooter({ site }: { site: CmsSitePayload }) {
               </span>
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/80">
-              {settings.footerDescription || t.home.subheadline}
+              {(isSiteLocalized ? settings.footerDescription : null) ||
+                t.home.subheadline}
             </p>
             <div className="mt-5 space-y-1.5 text-xs text-white/75">
               {settings.contactEmail ? (
@@ -110,7 +149,10 @@ export function SiteFooter({ site }: { site: CmsSitePayload }) {
               {settings.contactPhone ? (
                 <p>Phone: {settings.contactPhone}</p>
               ) : null}
-              <p>{settings.tagline || t.meta.siteTagline}</p>
+              <p>
+                {(isSiteLocalized ? settings.tagline : null) ||
+                  t.meta.siteTagline}
+              </p>
             </div>
           </div>
 
@@ -156,7 +198,10 @@ export function SiteFooter({ site }: { site: CmsSitePayload }) {
               key={opt.code}
               href={localePath(opt.code, '/')}
               hrefLang={opt.hreflang}
-              onClick={() => persistPreferredLocaleCookie(opt.code)}
+              onClick={() => {
+                persistPreferredLocaleCookie(opt.code);
+                router.refresh();
+              }}
               className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 transition ${
                 opt.code === locale
                   ? 'bg-white/20 font-bold text-white'
@@ -178,7 +223,7 @@ export function SiteFooter({ site }: { site: CmsSitePayload }) {
 
         <div className="mt-6 flex flex-col justify-between gap-4 border-t border-white/15 pt-6 text-xs text-white/75 lg:flex-row lg:items-center">
           <div className="space-y-1">
-            {settings.footerCopyright ? (
+            {isSiteLocalized && settings.footerCopyright ? (
               <p className="font-medium text-white/85">
                 {settings.footerCopyright}
               </p>
@@ -196,12 +241,21 @@ export function SiteFooter({ site }: { site: CmsSitePayload }) {
                 {item.label}
               </Link>
             ))}
+            <Link
+              href={href('/credits')}
+              className="font-semibold text-white/90 underline-offset-4 transition hover:text-white hover:underline"
+            >
+              Data &amp; Image Credits (ODbL)
+            </Link>
             <span className="hidden text-white/35 sm:inline">|</span>
             <span className="font-semibold text-white/85">
               {t.home.trustFree} · {t.home.zeroCommission}
             </span>
           </div>
         </div>
+        <p className="mt-3 text-[11px] leading-relaxed text-white/60">
+          Geographic hierarchy data © Countries States Cities Database (ODbL v1.0). Hospital names and logos remain trademarks of their respective owners; unclaimed listings are informational public references. Grievance Officer (IT Rules 2021 / DPDP Act 2023): grievance@purnacare.org · 24h acknowledgment / 15-day resolution.
+        </p>
       </div>
     </footer>
   );

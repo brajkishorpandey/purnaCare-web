@@ -109,6 +109,7 @@ export type PublicRole = {
 
 export type CommunityPulseProvider = {
   id: string;
+  slug?: string;
   displayName: string;
   role: string | null;
   professionalTitle: string | null;
@@ -124,6 +125,10 @@ export type CommunityPulseProvider = {
   ratingCount: number;
   isFeatured: boolean;
   isVerifiedBadge: boolean;
+  listingSource?:
+    | 'DOCUMENT_VERIFIED'
+    | 'UNCLAIMED_PUBLIC_REFERENCE'
+    | 'SELF_DECLARED_MEMBER';
 };
 
 export type CommunityPulseReview = {
@@ -134,6 +139,7 @@ export type CommunityPulseReview = {
   authorCountry: string;
   authorRole: string | null;
   providerId: string;
+  providerSlug?: string;
   providerName: string;
   providerRole: string | null;
   providerSpecialty: string | null;

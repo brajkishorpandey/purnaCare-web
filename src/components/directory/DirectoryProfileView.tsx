@@ -4,6 +4,12 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import { ShareBar } from '@/components/directory/ShareBar';
+import { ProfileEnquiryBox } from '@/components/directory/ProfileEnquiryBox';
+import {
+  ClaimListingModal,
+  ListingRequestType,
+} from '@/components/directory/ClaimListingModal';
+import { ProfileImageCarousel } from '@/components/directory/ProfileImageCarousel';
 import {
   ProfileTranslationBar,
   TranslatedProfileFields,
@@ -11,6 +17,11 @@ import {
 import { StarDisplay, StarPicker } from '@/components/directory/StarRating';
 import { useLocale } from '@/components/i18n/LocaleProvider';
 import { api, getToken } from '@/lib/api';
+import {
+  isCampusPhotoSrc,
+  resolveProfileImageSrc,
+} from '@/lib/profileImage';
+import { sanitizeRichHtml } from '@/lib/sanitizeHtml';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
 
@@ -40,9 +51,15 @@ type ProfilePayload = {
   canReview: boolean;
   profile: {
     id: string;
+    slug?: string;
+    website?: string | null;
     originalLanguage?: string;
     isFeatured: boolean;
     isVerifiedBadge?: boolean;
+    listingSource?:
+      | 'UNCLAIMED_PUBLIC_REFERENCE'
+      | 'DOCUMENT_VERIFIED'
+      | 'SELF_DECLARED_MEMBER';
     verifiedBadgeNote?: string | null;
     credentialStatus?: string;
     displayName?: string;
@@ -50,12 +67,18 @@ type ProfilePayload = {
     profession?: string;
     primarySpecialty?: string | null;
     experienceYears?: number | null;
+    hospitalType?: string | null;
+    treatments?: string[];
+    shortDescription?: string | null;
+    longDescriptionHtml?: string | null;
     bio?: string | null;
     languages?: string | null;
     ratingAvg?: number;
     ratingCount?: number;
     avatarKey?: string | null;
+    galleryImages?: string[];
     hasPhoto?: boolean;
+    role?: string | null;
     phoneState?: string;
     phoneDisplay?: string | null;
     alternatePhoneDisplay?: string | null;
@@ -79,7 +102,11 @@ type ProfilePayload = {
   reviews: Review[];
   ratingBreakdown: Record<string, number>;
   myReview: { id: string; rating: number; comment: string } | null;
-  config: { allowComments: boolean; allowRatings: boolean };
+  config: {
+    allowComments: boolean;
+    allowRatings: boolean;
+    allowEnquiries?: boolean;
+  };
 };
 
 export function DirectoryProfileView({
@@ -110,15 +137,21 @@ export function DirectoryProfileView({
   const [sharePhone, setSharePhone] = useState(false);
   const [enqFeedback, setEnqFeedback] = useState('');
   const [enqError, setEnqError] = useState('');
+  const [claimModalOpen, setClaimModalOpen] = useState(false);
+  const [claimModalType, setClaimModalType] =
+    useState<ListingRequestType>('CLAIM_PROFILE');
 
   const load = useCallback(async () => {
     setLoading(true);
     setError('');
     try {
       const token = getToken();
-      const res = await fetch(`${API_URL}/directory/profiles/${id}`, {
-        headers: token ? { Authorization: `Bearer ${token}` } : undefined,
-      });
+      const headers: Record<string, string> = { 'x-pc-locale': locale };
+      if (token) headers.Authorization = `Bearer ${token}`;
+      const res = await fetch(
+        `${API_URL}/directory/profiles/${id}?lang=${encodeURIComponent(locale)}`,
+        { headers },
+      );
       const json = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(json.message || 'Profile not found');
       setData(json as ProfilePayload);
@@ -127,7 +160,7 @@ export function DirectoryProfileView({
     } finally {
       setLoading(false);
     }
-  }, [id]);
+  }, [id, locale]);
 
   useEffect(() => {
     setTranslated(null);
@@ -222,7 +255,7 @@ export function DirectoryProfileView({
           {error || 'This member profile could not be found.'}
         </p>
         <Link
-          href="/directory"
+          href={href('/directory')}
           className="mt-6 inline-block rounded-full px-6 py-2.5 text-sm font-semibold text-white"
           style={{ backgroundColor: 'var(--cms-primary)' }}
         >
@@ -233,6 +266,24 @@ export function DirectoryProfileView({
   }
 
   const p = data.profile;
+  const resolvedImg = resolveProfileImageSrc(p.avatarKey);
+  const isHospitalHero =
+    isCampusPhotoSrc(resolvedImg) ||
+    Boolean(p.roleLabel && /hospital|hôpital|krankenhaus|अस्पताल|مستشفى|医院|sjukhus|ziekenhuis/i.test(p.roleLabel));
+  const hospitalWebsiteField = data.categories
+    .flatMap((c) => c.fields)
+    .find((f) => f.fieldKey === 'website');
+  const rawWebsite =
+    (typeof p.website === 'string' && p.website.trim()) ||
+    (typeof hospitalWebsiteField?.value === 'string' &&
+      hospitalWebsiteField.value.trim()) ||
+    '';
+  const hospitalWebsite = rawWebsite
+    ? /^https?:\/\//i.test(rawWebsite)
+      ? rawWebsite
+      : `https://${rawWebsite}`
+    : null;
+  const profilePath = href(`/directory/${p.slug || p.id}`);
   const locSummary = [
     p.location?.city,
     p.location?.district,
@@ -243,47 +294,75 @@ export function DirectoryProfileView({
     .join(', ');
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-      <Link href="/directory" className="text-sm font-medium" style={{ color: 'var(--cms-primary)' }}>
+    <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+      <Link href={href('/directory')} className="text-sm font-medium" style={{ color: 'var(--cms-primary)' }}>
         ← Back to Search Directory
       </Link>
 
       <section
-        className="mt-5 border bg-white p-6 shadow-sm sm:p-8"
+        className="mt-5 overflow-hidden border bg-white shadow-sm"
         style={{
           borderColor: 'var(--cms-border)',
           borderRadius: 'var(--cms-card-radius)',
         }}
       >
+        {isHospitalHero &&
+        ((resolvedImg && isCampusPhotoSrc(resolvedImg)) ||
+          (p.galleryImages && p.galleryImages.length > 0)) ? (
+          <ProfileImageCarousel
+            images={[
+              ...(resolvedImg && isCampusPhotoSrc(resolvedImg)
+                ? [resolvedImg]
+                : []),
+              ...(p.galleryImages ?? []),
+            ]}
+            title={p.displayName || 'Hospital'}
+            subtitle={locSummary || null}
+            isFeatured={Boolean(p.isFeatured)}
+            isHospital={isHospitalHero}
+            ratingAvg={p.ratingAvg}
+            ratingCount={p.ratingCount}
+          />
+        ) : null}
+
+        <div className="p-6 sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-5">
           <div className="flex items-start gap-4">
-            <ProfilePhoto
-              profileId={p.id}
-              hasPhoto={Boolean(p.hasPhoto)}
-              avatarKey={p.avatarKey ?? null}
-              alt={p.displayName || 'Profile photo'}
-            />
+            {!(isHospitalHero && resolvedImg && isCampusPhotoSrc(resolvedImg)) ? (
+              <ProfilePhoto
+                profileId={p.id}
+                hasPhoto={Boolean(p.hasPhoto)}
+                avatarKey={p.avatarKey ?? null}
+                alt={p.displayName || 'Profile photo'}
+              />
+            ) : null}
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                {p.isFeatured ? (
+                {p.isFeatured && !(isHospitalHero && resolvedImg && isCampusPhotoSrc(resolvedImg)) ? (
                   <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[10px] font-bold uppercase text-amber-900">
                     ★ Featured
                   </span>
                 ) : null}
                 <span
                   title={
-                    p.verifiedBadgeNote ||
-                    'Qualifications are self-declared; verify independently before engaging care.'
+                    p.listingSource === 'UNCLAIMED_PUBLIC_REFERENCE'
+                      ? 'Publicly compiled reference listing — not claimed or verified by the institution.'
+                      : p.verifiedBadgeNote ||
+                        'Credentials are self-declared; verify independently before engaging care.'
                   }
                   className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase ${
                     p.isVerifiedBadge
                       ? 'bg-teal-100 text-teal-900'
-                      : 'bg-slate-100 text-slate-700'
+                      : p.listingSource === 'UNCLAIMED_PUBLIC_REFERENCE'
+                        ? 'bg-amber-50 text-amber-900 ring-1 ring-amber-200'
+                        : 'bg-slate-100 text-slate-700'
                   }`}
                 >
                   {p.isVerifiedBadge
-                    ? 'Self-Declared · Admin Checked'
-                    : 'Self-Declared Credentials'}
+                    ? 'Document Verified'
+                    : p.listingSource === 'UNCLAIMED_PUBLIC_REFERENCE'
+                      ? 'Unclaimed · Public Reference'
+                      : 'Self-Declared Member'}
                 </span>
                 {data.isOwner ? (
                   <span className="rounded-full bg-teal-50 px-2.5 py-0.5 text-[10px] font-bold uppercase text-teal-800">
@@ -291,9 +370,11 @@ export function DirectoryProfileView({
                   </span>
                 ) : null}
               </div>
-              <h1 className="cms-heading mt-1 text-3xl font-semibold sm:text-4xl">
-                {p.displayName || 'Community Member'}
-              </h1>
+              {!(isHospitalHero && resolvedImg && isCampusPhotoSrc(resolvedImg)) ? (
+                <h1 className="cms-heading mt-1 text-3xl font-semibold sm:text-4xl">
+                  {p.displayName || 'Community Member'}
+                </h1>
+              ) : null}
               {translated?.profession || p.profession || p.roleLabel ? (
                 <p
                   className="mt-1 text-base font-medium"
@@ -302,7 +383,7 @@ export function DirectoryProfileView({
                   {translated?.profession || p.profession || p.roleLabel}
                 </p>
               ) : null}
-              {locSummary ? (
+              {locSummary && !(isHospitalHero && resolvedImg && isCampusPhotoSrc(resolvedImg)) ? (
                 <p className="mt-1.5 text-sm" style={{ color: 'var(--cms-muted)' }}>
                   {locSummary}
                 </p>
@@ -311,7 +392,7 @@ export function DirectoryProfileView({
           </div>
 
           <div className="space-y-2 text-left sm:text-right">
-            {p.ratingAvg !== undefined ? (
+            {p.ratingAvg !== undefined && !(isHospitalHero && resolvedImg && isCampusPhotoSrc(resolvedImg)) ? (
               <StarDisplay rating={p.ratingAvg} count={p.ratingCount} size={18} />
             ) : null}
             {p.experienceYears !== undefined && p.experienceYears !== null ? (
@@ -327,11 +408,40 @@ export function DirectoryProfileView({
           style={{ borderColor: 'var(--cms-border)' }}
         >
           <ShareBar
-            path={href(`/directory/${p.id}`)}
+            path={profilePath}
             title={`${p.displayName || 'Care Provider'} (${p.profession || p.roleLabel || 'PurnaCare'})`}
             compact
           />
           <div className="flex flex-wrap items-center gap-2">
+            {!data.requiresLogin && !data.isOwner ? (
+              <a
+                href="#enquiry-box"
+                className="rounded-full px-4 py-1.5 text-xs font-bold text-white shadow-xs transition hover:opacity-95"
+                style={{ backgroundColor: 'var(--cms-primary)' }}
+              >
+                ✉ Send Enquiry
+              </a>
+            ) : null}
+            {!data.requiresLogin && p.phoneDisplay ? (
+              <a
+                href={`tel:${p.phoneDisplay.replace(/\s+/g, '')}`}
+                className="rounded-full border bg-white px-4 py-1.5 text-xs font-semibold text-slate-800 hover:border-[var(--cms-primary)]"
+                style={{ borderColor: 'var(--cms-border)' }}
+              >
+                Call {p.phoneDisplay}
+              </a>
+            ) : null}
+            {!data.requiresLogin && hospitalWebsite ? (
+              <a
+                href={hospitalWebsite}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full border bg-white px-4 py-1.5 text-xs font-semibold text-slate-800 hover:border-[var(--cms-primary)]"
+                style={{ borderColor: 'var(--cms-border)' }}
+              >
+                Official Website ↗
+              </a>
+            ) : null}
             <Link
               href={href('/safety')}
               className="rounded-full border px-3.5 py-1.5 text-xs font-medium"
@@ -481,7 +591,7 @@ export function DirectoryProfileView({
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Link
                 href={`${href('/auth/login')}?next=${encodeURIComponent(
-                  href(`/directory/${p.id}`),
+                  profilePath,
                 )}`}
                 className="rounded-full px-6 py-3 text-sm font-semibold text-white"
                 style={{ backgroundColor: 'var(--cms-primary)' }}
@@ -499,7 +609,83 @@ export function DirectoryProfileView({
           </div>
         ) : (
           <div className="mt-8 grid gap-6 md:grid-cols-3">
-            <div className="space-y-4 md:col-span-2">
+            <div className="space-y-5 md:col-span-2">
+              {p.hospitalType || (p.treatments && p.treatments.length > 0) ? (
+                <div
+                  className="rounded-2xl border p-5"
+                  style={{
+                    borderColor: 'var(--cms-border)',
+                    backgroundColor: 'var(--cms-tint)',
+                  }}
+                >
+                  {p.hospitalType ? (
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                        Hospital Type:
+                      </span>
+                      <span className="rounded-full bg-white px-3 py-0.5 text-xs font-bold text-purple-900 shadow-2xs">
+                        {p.hospitalType}
+                      </span>
+                    </div>
+                  ) : null}
+                  {p.treatments && p.treatments.length > 0 ? (
+                    <div className={p.hospitalType ? 'mt-3' : ''}>
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                        Key Treatments &amp; Procedures
+                      </p>
+                      <div className="mt-2 flex flex-wrap gap-1.5">
+                        {p.treatments.map((tr) => (
+                          <span
+                            key={tr}
+                            className="rounded-full border bg-white px-2.5 py-1 text-xs font-medium text-slate-800"
+                            style={{ borderColor: 'var(--cms-border)' }}
+                          >
+                            {tr}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  ) : null}
+                </div>
+              ) : null}
+
+              {p.shortDescription ? (
+                <div
+                  className="rounded-2xl border bg-slate-50/70 p-5"
+                  style={{ borderColor: 'var(--cms-border)' }}
+                >
+                  <h2
+                    className="text-xs font-semibold uppercase tracking-wider"
+                    style={{ color: 'var(--cms-primary)' }}
+                  >
+                    Quick Overview
+                  </h2>
+                  <p className="mt-2 text-sm font-medium leading-relaxed text-slate-800">
+                    {p.shortDescription}
+                  </p>
+                </div>
+              ) : null}
+
+              {p.longDescriptionHtml ? (
+                <article
+                  className="rounded-2xl border bg-white p-6"
+                  style={{ borderColor: 'var(--cms-border)' }}
+                >
+                  <h2
+                    className="text-xs font-semibold uppercase tracking-wider"
+                    style={{ color: 'var(--cms-primary)' }}
+                  >
+                    Detailed Profile &amp; Guide
+                  </h2>
+                  <div
+                    className="mt-3 space-y-3 text-sm leading-relaxed text-slate-800 [&_a]:text-[var(--cms-primary)] [&_a]:underline [&_blockquote]:border-l-4 [&_blockquote]:border-slate-300 [&_blockquote]:pl-4 [&_blockquote]:italic [&_h2]:mt-5 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-slate-900 [&_h3]:mt-4 [&_h3]:text-base [&_h3]:font-bold [&_h3]:text-slate-900 [&_li]:ml-5 [&_ol]:list-decimal [&_ol]:space-y-1 [&_ul]:list-disc [&_ul]:space-y-1"
+                    dangerouslySetInnerHTML={{
+                      __html: sanitizeRichHtml(p.longDescriptionHtml),
+                    }}
+                  />
+                </article>
+              ) : null}
+
               {translated?.bio || p.bio ? (
                 <div>
                   <h2
@@ -548,7 +734,23 @@ export function DirectoryProfileView({
                           {field.label}
                         </dt>
                         <dd className="mt-0.5 text-sm font-medium">
-                          {Array.isArray(field.value)
+                          {field.fieldKey === 'website' &&
+                          typeof field.value === 'string' &&
+                          field.value.trim() ? (
+                            <a
+                              href={
+                                /^https?:\/\//i.test(field.value.trim())
+                                  ? field.value.trim()
+                                  : `https://${field.value.trim()}`
+                              }
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="break-all font-semibold underline"
+                              style={{ color: 'var(--cms-primary)' }}
+                            >
+                              {field.value.trim()} ↗
+                            </a>
+                          ) : Array.isArray(field.value)
                             ? field.value.join(', ')
                             : typeof field.value === 'boolean'
                               ? field.value
@@ -564,6 +766,16 @@ export function DirectoryProfileView({
             </div>
 
             <aside className="space-y-4">
+              {!data.isOwner &&
+              data.config.allowEnquiries !== false &&
+              (p.role !== 'PATIENT' || data.canEnquire) ? (
+                <ProfileEnquiryBox
+                  profileId={p.id}
+                  recipientName={p.displayName || 'Hospital'}
+                  recipientEmail={p.emailDisplay || null}
+                />
+              ) : null}
+
               <div
                 className="rounded-2xl border p-5"
                 style={{ borderColor: 'var(--cms-border)', backgroundColor: 'var(--cms-bg)' }}
@@ -601,6 +813,20 @@ export function DirectoryProfileView({
                       {p.emailDisplay || 'Hidden for privacy'}
                     </p>
                   </div>
+                  {hospitalWebsite ? (
+                    <div>
+                      <p className="text-xs" style={{ color: 'var(--cms-muted)' }}>Official Website</p>
+                      <a
+                        href={hospitalWebsite}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-0.5 inline-flex items-center gap-1 break-all font-semibold underline"
+                        style={{ color: 'var(--cms-primary)' }}
+                      >
+                        {hospitalWebsite.replace(/^https?:\/\//i, '').replace(/\/$/, '')} ↗
+                      </a>
+                    </div>
+                  ) : null}
                   {p.location?.addressLine1 ? (
                     <div>
                       <p className="text-xs" style={{ color: 'var(--cms-muted)' }}>Address</p>
@@ -651,9 +877,101 @@ export function DirectoryProfileView({
                   })}
                 </div>
               </div>
+              {!getToken() && !data.requiresLogin ? (
+                <div
+                  className="rounded-2xl border p-5 text-center"
+                  style={{
+                    borderColor: 'var(--cms-border)',
+                    backgroundColor: 'var(--cms-tint)',
+                  }}
+                >
+                  <p className="text-xs font-semibold text-slate-800">
+                    Want to rate, shortlist, or send a direct enquiry?
+                  </p>
+                  <Link
+                    href={`${href('/auth/login')}?next=${encodeURIComponent(profilePath)}`}
+                    className="mt-3 inline-block rounded-full px-5 py-2 text-xs font-bold text-white"
+                    style={{ backgroundColor: 'var(--cms-primary)' }}
+                  >
+                    {t.nav.signIn}
+                  </Link>
+                </div>
+              ) : null}
             </aside>
           </div>
         )}
+        </div>
+        {p.listingSource === 'UNCLAIMED_PUBLIC_REFERENCE' ? (
+          <div className="mt-5 rounded-2xl border border-amber-200 bg-amber-50/75 p-4 text-xs leading-relaxed text-amber-950">
+            <p>
+              <strong>Public Reference Listing (Unclaimed):</strong> Compiled
+              for informational purposes from publicly accessible official
+              sources. PurnaCare is not affiliated with, endorsed by, or acting
+              as an agent for <strong>{p.displayName}</strong>, charges 0%
+              commission, and sells no paid rankings. Always confirm current
+              doctors, accreditation, fees, and policies on the official
+              website.
+            </p>
+            <div className="mt-2.5 flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setClaimModalType('CLAIM_PROFILE');
+                  setClaimModalOpen(true);
+                }}
+                className="rounded-full bg-amber-900 px-3 py-1 text-[11px] font-bold text-white hover:opacity-90"
+              >
+                Claim This Profile
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setClaimModalType('REPORT_INACCURATE_INFO');
+                  setClaimModalOpen(true);
+                }}
+                className="rounded-full border border-amber-400 bg-white px-3 py-1 text-[11px] font-semibold text-amber-950 hover:bg-amber-100"
+              >
+                Report Incorrect Info
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setClaimModalType('REQUEST_PHOTO_REMOVAL');
+                  setClaimModalOpen(true);
+                }}
+                className="rounded-full border border-amber-400 bg-white px-3 py-1 text-[11px] font-semibold text-amber-950 hover:bg-amber-100"
+              >
+                Request Photo / Listing Removal
+              </button>
+            </div>
+          </div>
+        ) : null}
+
+        {p.role === 'DOCTOR' || p.role === 'NURSE' ? (
+          <p className="mt-4 text-xs text-slate-600">
+            Always verify medical/nursing registration independently via official
+            registers (in India:{' '}
+            <a
+              href="https://www.nmc.org.in/information-desk/indian-medical-register/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold underline"
+              style={{ color: 'var(--cms-primary)' }}
+            >
+              NMC Indian Medical Register ↗
+            </a>{' '}
+            or State Medical/Nursing Council) before care.
+          </p>
+        ) : null}
+
+        <ClaimListingModal
+          profileId={p.id}
+          profileName={p.displayName || 'Profile'}
+          defaultType={claimModalType}
+          open={claimModalOpen}
+          onClose={() => setClaimModalOpen(false)}
+        />
+
       </section>
 
       {!data.requiresLogin ? (
@@ -725,7 +1043,7 @@ export function DirectoryProfileView({
               </div>
             ) : null}
           </div>
-        </section>
+      </section>
       ) : null}
     </main>
   );
@@ -1006,12 +1324,16 @@ function ProfilePhoto({
     );
   }
   if (avatarKey) {
+    const src = resolveProfileImageSrc(avatarKey);
+    if (!src) return null;
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
-        src={`/avatars/${avatarKey}.svg`}
-        alt=""
-        className="h-20 w-20 rounded-2xl border"
+        src={src}
+        alt={alt}
+        className={`border object-cover ${
+          isCampusPhotoSrc(src) ? 'h-20 w-28 rounded-2xl' : 'h-20 w-20 rounded-2xl'
+        }`}
         style={{ borderColor: 'var(--cms-border)' }}
       />
     );

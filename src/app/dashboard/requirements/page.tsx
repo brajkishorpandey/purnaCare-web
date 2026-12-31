@@ -261,34 +261,61 @@ export default function CareRequirementsPage() {
       .finally(() => setLoading(false));
   }, [loadAll, router, href]);
 
+  const enabledTargetRoleOptions = summary?.targetableRoles?.length
+    ? PROVIDER_ROLES_INFO.filter((r) =>
+        summary.targetableRoles.includes(r.code),
+      )
+    : PROVIDER_ROLES_INFO;
+
+  const enabledCategoryOptions = CATEGORY_OPTIONS.filter((opt) => {
+    if (opt.value !== 'RECOVERY_STAY_TRAVEL') return true;
+    if (!summary?.targetableRoles?.length) return true;
+    return ['HOTEL', 'TRAVEL_AGENCY', 'AMBULANCE'].some((c) =>
+      summary.targetableRoles.includes(c),
+    );
+  });
+
+  function filterEnabledPresetRoles(codes: string[]): string[] {
+    if (!summary?.targetableRoles?.length) return codes;
+    return codes.filter((c) => summary.targetableRoles.includes(c));
+  }
+
   function applyQuickPreset(preset: 'physio' | 'nurse' | 'team' | 'elder' | 'india') {
     if (preset === 'physio') {
       setCategory('PHYSIOTHERAPY');
-      setTargetRoles(['PHYSIOTHERAPIST']);
+      setTargetRoles(filterEnabledPresetRoles(['PHYSIOTHERAPIST']));
       setTreatmentInIndia(false);
       if (!title)
         setTitle('Looking for Home-Visit Physiotherapist for Mobility Rehab');
     } else if (preset === 'nurse') {
       setCategory('NURSING_CARE');
-      setTargetRoles(['NURSE']);
+      setTargetRoles(filterEnabledPresetRoles(['NURSE']));
       setTreatmentInIndia(false);
       if (!title)
         setTitle('Looking for Freelance Registered Nurse for Post-Surgery Care');
     } else if (preset === 'team') {
       setCategory('NURSING_CARE');
-      setTargetRoles(['NURSE', 'DOCTOR', 'PHYSIOTHERAPIST']);
+      setTargetRoles(
+        filterEnabledPresetRoles(['NURSE', 'DOCTOR', 'PHYSIOTHERAPIST']),
+      );
       setTreatmentInIndia(false);
       if (!title)
         setTitle('Post-Discharge Home Nursing, Doctor Review & Physiotherapy');
     } else if (preset === 'elder') {
       setCategory('ELDERLY_CAREGIVER');
-      setTargetRoles(['CAREGIVER', 'NURSE']);
+      setTargetRoles(filterEnabledPresetRoles(['CAREGIVER', 'NURSE']));
       setTreatmentInIndia(false);
       if (!title)
         setTitle('Looking for Compassionate Daily Elderly Caregiver');
     } else if (preset === 'india') {
       setCategory('TREATMENT_IN_INDIA');
-      setTargetRoles(['HOSPITAL', 'DOCTOR', 'MEDICAL_TOURISM_FACILITATOR']);
+      setTargetRoles(
+        filterEnabledPresetRoles([
+          'HOSPITAL',
+          'DOCTOR',
+          'MEDICAL_TOURISM_FACILITATOR',
+        ]),
+      );
       setTreatmentInIndia(true);
       setCountryCode('IN');
       if (!title)
@@ -603,7 +630,7 @@ export default function CareRequirementsPage() {
                   className="mt-1 w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm"
                   style={{ borderColor: 'var(--cms-border)' }}
                 >
-                  {CATEGORY_OPTIONS.map((opt) => (
+                  {enabledCategoryOptions.map((opt) => (
                     <option key={opt.value} value={opt.value}>
                       {opt.label}
                     </option>
@@ -622,7 +649,7 @@ export default function CareRequirementsPage() {
                   Other roles and other patients will NOT be able to view or respond to this post.
                 </p>
                 <div className="mt-2 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
-                  {PROVIDER_ROLES_INFO.map((role) => {
+                  {enabledTargetRoleOptions.map((role) => {
                     const checked = targetRoles.includes(role.code);
                     return (
                       <label
@@ -1079,7 +1106,7 @@ export default function CareRequirementsPage() {
                   style={{ borderColor: 'var(--cms-border)' }}
                 >
                   <option value="">All Categories</option>
-                  {CATEGORY_OPTIONS.map((opt) => (
+                  {enabledCategoryOptions.map((opt) => (
                     <option key={opt.value} value={opt.value}>
                       {opt.label}
                     </option>

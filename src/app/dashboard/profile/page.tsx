@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { DynamicFields } from '@/components/DynamicFields';
+import { ProfileDescriptionsEditor } from '@/components/ProfileDescriptionsEditor';
+import { ProfileGalleryManager } from '@/components/ProfileGalleryManager';
 import { ProfilePrivacyAndDeletion } from '@/components/directory/ProfilePrivacyAndDeletion';
 import { useLocale } from '@/components/i18n/LocaleProvider';
 import {
@@ -770,6 +772,9 @@ export default function ProfilePage() {
               ) : null}
             </div>
           </div>
+
+          <ProfileDescriptionsEditor activeRole={activeRole} />
+          <ProfileGalleryManager activeRole={activeRole} />
 
           <div
             className="mt-8 flex flex-wrap items-center justify-end gap-3 border-t pt-5"

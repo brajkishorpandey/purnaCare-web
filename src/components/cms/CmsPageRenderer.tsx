@@ -46,30 +46,93 @@ function cta(
   return { label, href: localePath(locale, safe) };
 }
 
-const ROLE_DESCRIPTIONS: Record<string, { icon: string; desc: string }> = {
+const ROLE_DESCRIPTIONS: Record<
+  string,
+  { icon: string; desc: string; i18n?: Partial<Record<SiteLocale, string>> }
+> = {
   PATIENT: {
     icon: 'heart',
     desc: 'Organize care preferences, medical travel context, and location details free of charge.',
+    i18n: {
+      cn: '免费管理个人就医偏好、跨境诊疗需求与所在城市信息，并可向指定医护角色发布护理需求。',
+      hi: 'अपनी उपचार प्राथमिकताएँ, चिकित्सा यात्रा विवरण और स्थान जानकारी निःशुल्क प्रबंधित करें।',
+      es: 'Organice sus preferencias de salud, viajes médicos y ubicación de forma gratuita.',
+      fr: 'Organisez gratuitement vos préférences de soins, déplacements médicaux et coordonnées.',
+      de: 'Verwalten Sie Behandlungspräferenzen, Gesundheitsreisen und Standortdaten kostenlos.',
+      nl: 'Beheer uw zorgvoorkeuren, medische reisplannen en locatiegegevens volledig gratis.',
+      ar: 'نظّم تفضيلات الرعاية الصحية وتفاصيل السفر العلاجي وموقعك مجاناً بالكامل.',
+      sv: 'Hantera vårdpreferenser, medicinska resor och platsuppgifter helt kostnadsfritt.',
+    },
   },
   HOSPITAL: {
     icon: 'hospital',
     desc: 'Present departments, international patient desks, and optional indicative package ranges.',
+    i18n: {
+      cn: '展示重点临床科室、真实院区图集、国际患者服务部、官方网站及参考治疗套餐。',
+      hi: 'विभाग, अंतर्राष्ट्रीय रोगी सहायता डेस्क, फ़ोटो गैलरी और वैकल्पिक पैकेज विवरण प्रदर्शित करें।',
+      es: 'Presente departamentos, atención a pacientes internacionales, fotos y tarifas orientativas.',
+      fr: 'Présentez vos services cliniques, bureau international, galerie photos et tarifs indicatifs.',
+      de: 'Präsentieren Sie Fachabteilungen, International Patient Desk, Fotos und Richtpreise.',
+      nl: 'Presenteer afdelingen, internationale patiëntenbalie, fotogalerij en richtprijzen.',
+      ar: 'اعرض الأقسام الطبية ومكتب المرضى الدوليين وصور المستشفى والباقات العلاجية التقريبية.',
+      sv: 'Presentera kliniker, internationell patientmottagning, fotogalleri och prisindikationer.',
+    },
   },
   DOCTOR: {
     icon: 'stethoscope',
     desc: 'Share specialties, languages spoken, consultation modes, and optional fee context.',
+    i18n: {
+      cn: '展示临床专科特长、问诊语言、线上/线下会诊方式及透明参考诊金，拓展全球患者。',
+      hi: 'विशेषज्ञताएँ, भाषाएँ, परामर्श माध्यम और वैकल्पिक शुल्क जानकारी साझा करें।',
+      es: 'Comparta especialidades, idiomas, modalidades de consulta y honorarios orientativos.',
+      fr: 'Partagez vos spécialités, langues parlées, modes de consultation et honoraires indicatifs.',
+      de: 'Teilen Sie Fachgebiete, Sprachen, Sprechstundenoptionen und Honorarhinweise.',
+      nl: 'Deel specialismen, gesproken talen, consultopties en indicatieve tarieven.',
+      ar: 'شارك التخصصات الطبية واللغات وطرق الاستشارة والرسوم التقريبية بشفافية.',
+      sv: 'Dela specialiteter, språk, konsultationsformer och valfria arvodesuppgifter.',
+    },
   },
   NURSE: {
     icon: 'activity',
     desc: 'Outline clinical bedside skills and optional hourly, shift, weekly, or monthly rates.',
+    i18n: {
+      cn: '展示重症及术后临床护理技能，提供按小时、班次、按周或按月的自由执业参考报价。',
+      hi: 'क्लिनिकल नर्सिंग कौशल और वैकल्पिक प्रति घंटा, शिफ़्ट, साप्ताहिक या मासिक शुल्क दर्ज करें।',
+      es: 'Detalle habilidades clínicas y tarifas opcionales por hora, turno, semana o mes.',
+      fr: 'Détaillez vos compétences cliniques et tarifs horaires, par garde, hebdomadaires ou mensuels.',
+      de: 'Beschreiben Sie Pflegekompetenzen sowie optionale Stunden-, Schicht- oder Monatssätze.',
+      nl: 'Beschrijf verpleegkundige vaardigheden en optionele uur-, dienst-, week- of maandtarieven.',
+      ar: 'وضّح مهارات التمريض السريري والأسعار الاختيارية بالساعة أو المناوبة أو الأسبوع أو الشهر.',
+      sv: 'Beskriv kliniska omvårdnadskompetenser samt tim-, skift-, vecko- eller månadsarvoden.',
+    },
   },
   CAREGIVER: {
     icon: 'hand-heart',
     desc: 'Support recovery routines, elder care, companionship, and non-clinical daily needs.',
+    i18n: {
+      cn: '提供术后日常康复协助、老年居家照护、陪护陪伴及日常生活起居支持，免费接单。',
+      hi: 'रिकवरी दिनचर्या, बुज़ुर्गों की देखभाल, साथ और दैनिक घरेलू सहायता सेवाएँ प्रदान करें।',
+      es: 'Apoye rutinas de recuperación, cuidado de mayores, compañía y asistencia diaria.',
+      fr: 'Accompagnez la convalescence, l’aide aux seniors et les besoins quotidiens à domicile.',
+      de: 'Unterstützen Sie Genesungsalltag, Seniorenbetreuung, Begleitung und häusliche Pflege.',
+      nl: 'Ondersteun herstelroutines, ouderenzorg, gezelschap en dagelijkse hulp aan huis.',
+      ar: 'قدّم دعم التعافي اليومي ورعاية كبار السن والمرافقة والمساعدة المنزلية اليومية.',
+      sv: 'Stöd återhämtning, äldreomsorg, sällskap och dagliga praktiska behov i hemmet.',
+    },
   },
   PHYSIOTHERAPIST: {
     icon: 'activity',
     desc: 'Detail mobility, orthopedic, neuro, or home-visit rehabilitation support.',
+    i18n: {
+      cn: '展示骨科术后康复、神经康复、运动功能恢复及上门物理治疗服务，直连康复患者。',
+      hi: 'मोबिलिटी, ऑर्थोपेडिक, न्यूरो या होम-विज़िट फ़िज़ियोथेरेपी पुनर्वास सेवाएँ साझा करें।',
+      es: 'Detalle rehabilitación motora, ortopédica, neurológica o fisioterapia a domicilio.',
+      fr: 'Présentez vos soins de rééducation motrice, orthopédique, neurologique ou à domicile.',
+      de: 'Beschreiben Sie Mobilitäts-, Orthopädie-, Neuro- oder Hausbesuchs-Physiotherapie.',
+      nl: 'Beschrijf mobiliteits-, orthopedische, neurologische of fysiotherapie aan huis.',
+      ar: 'اعرض خدمات التأهيل الحركي والعظمي والعصبي وجلسات العلاج الطبيعي المنزلية.',
+      sv: 'Beskriv rörlighets-, ortopedisk, neurologisk eller hembesöksbaserad fysioterapi.',
+    },
   },
   MEDICAL_TOURISM_FACILITATOR: {
     icon: 'globe',
@@ -817,7 +880,7 @@ function RoleShowcaseSection({
                     </span>
                   </div>
                   <p className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--cms-muted)' }}>
-                    {meta.desc}
+                    {meta.i18n?.[locale] || meta.desc}
                   </p>
                 </div>
               </Link>

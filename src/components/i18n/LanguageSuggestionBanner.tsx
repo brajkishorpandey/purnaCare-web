@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname, useSearchParams } from 'next/navigation';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
 import {
   SiteLocale,
@@ -26,6 +26,7 @@ const TIMEZONE_LOCALE_HINTS: Array<[RegExp, SiteLocale]> = [
 ];
 
 function LanguageSuggestionBannerInner() {
+  const router = useRouter();
   const { locale, serverSuggestedLocale } = useLocale();
   const pathname = usePathname() || '/';
   const searchParams = useSearchParams();
@@ -126,7 +127,10 @@ function LanguageSuggestionBannerInner() {
         <div className="flex items-center gap-2">
           <Link
             href={targetHref}
-            onClick={() => persistPreferredLocaleCookie(suggested)}
+            onClick={() => {
+              persistPreferredLocaleCookie(suggested);
+              router.refresh();
+            }}
             className="rounded-full px-3.5 py-1 text-xs font-semibold text-white shadow-sm transition hover:opacity-95"
             style={{ backgroundColor: 'var(--cms-primary)' }}
           >

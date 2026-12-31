@@ -5,20 +5,59 @@ import { LOCALE_OPTIONS, buildHreflangAlternates } from '@/lib/i18n';
 const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
 ).replace(/\/$/, '');
+const API_URL =
+  process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
 
 export const dynamic = 'force-dynamic';
 
 const FEATURED_DIRECTORY_PATHS = [
   '/directory',
+  '/directory/hospitals',
+  '/directory/doctors',
+  '/directory/nurses',
+  '/directory/caregivers',
+  '/directory/physiotherapists',
+  '/directory/hospitals/india',
   '/directory/New%20Delhi',
+  '/directory/Gurugram',
+  '/directory/Noida',
+  '/directory/Chandigarh',
+  '/directory/Mohali',
+  '/directory/Panchkula',
   '/directory/Bengaluru',
-  '/directory/Singapore',
-  '/directory/Dubai',
+  '/directory/Mumbai',
+  '/directory/Chennai',
+  '/directory/Hyderabad',
+  '/directory/Kolkata',
+  '/directory/Pune',
+  '/directory/Ahmedabad',
   '/directory/Cardiology',
+  '/directory/ENT',
+  '/directory/Ayurveda',
 ];
 
+async function fetchProviderSlugs(): Promise<
+  Array<{ slug: string; updatedAt: string }>
+> {
+  try {
+    const res = await fetch(`${API_URL}/directory/slugs`, {
+      cache: 'no-store',
+    });
+    if (!res.ok) return [];
+    const data = (await res.json()) as {
+      items?: Array<{ slug: string; updatedAt: string }>;
+    };
+    return data.items ?? [];
+  } catch {
+    return [];
+  }
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const site = await getCmsSite();
+  const [site, providerSlugs] = await Promise.all([
+    getCmsSite(),
+    fetchProviderSlugs(),
+  ]);
   const now = new Date();
   const entries: MetadataRoute.Sitemap = [];
 
@@ -55,6 +94,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         },
       });
     }
+  }
+
+  // Include every active hospital & provider SEO slug URL (canonical /en + hreflang)
+  for (const ps of providerSlugs) {
+    const pPath = `/directory/${encodeURIComponent(ps.slug)}`;
+    const alternates = buildHreflangAlternates('en', pPath);
+    entries.push({
+      url: `${SITE_URL}/en${pPath}`,
+      lastModified: ps.updatedAt ? new Date(ps.updatedAt) : now,
+      changeFrequency: 'weekly',
+      priority: 0.85,
+      alternates: {
+        languages: alternates.languages,
+      },
+    });
   }
 
   return entries;

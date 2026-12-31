@@ -4,7 +4,13 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { FormEvent, useState } from 'react';
 import { CommunityPulsePayload, PublicRole } from '@/lib/cms';
+import { useLocale } from '@/components/i18n/LocaleProvider';
+import { buildDirectorySeoPath } from '@/lib/directorySeo';
 import { SiteLocale, getDictionary, localePath } from '@/lib/i18n';
+import {
+  isCampusPhotoSrc,
+  resolveProfileImageSrc,
+} from '@/lib/profileImage';
 
 const HUB_COUNTRY_ISO2: Record<string, string> = {
   India: 'in',
@@ -32,15 +38,6 @@ function hubFlagSrc(country: string, rawFlag?: string | null): string | null {
   return iso ? `/images/flags/${iso}.svg` : null;
 }
 
-const POPULAR_SEARCHES = [
-  { label: 'Cardiology', query: 'Cardiology' },
-  { label: 'Orthopedics & Knee', query: 'Knee' },
-  { label: 'New Delhi', query: 'New Delhi' },
-  { label: 'Bengaluru', query: 'Bengaluru' },
-  { label: 'Home ICU Nurse', role: 'NURSE' },
-  { label: 'Physiotherapy', role: 'PHYSIOTHERAPIST' },
-];
-
 export function GlobalCommunityPulse({
   pulse,
   roles,
@@ -51,9 +48,41 @@ export function GlobalCommunityPulse({
   locale?: SiteLocale;
 }) {
   const router = useRouter();
-  const dict = getDictionary(locale);
+  const ctx = useLocale();
+  const dict = ctx.locale === locale ? ctx.t : getDictionary(locale);
   const [selectedRole, setSelectedRole] = useState('');
   const [searchText, setSearchText] = useState('');
+
+  const popularSearches: Array<{
+    label: string;
+    query?: string;
+    role?: string;
+  }> = [
+    {
+      label: dict.home.chipCardiology,
+      query: dict.home.chipCardiologyQuery,
+    },
+    {
+      label: dict.home.chipOrthopedicsKnee,
+      query: dict.home.chipOrthopedicsKneeQuery,
+    },
+    {
+      label: dict.home.chipNewDelhi,
+      query: dict.home.chipNewDelhiQuery,
+    },
+    {
+      label: dict.home.chipBengaluru,
+      query: dict.home.chipBengaluruQuery,
+    },
+    {
+      label: dict.home.chipHomeIcuNurse,
+      role: 'NURSE',
+    },
+    {
+      label: dict.home.chipPhysiotherapy,
+      role: 'PHYSIOTHERAPIST',
+    },
+  ];
 
   const counts = pulse?.counts ?? {
     countries: 250,
@@ -84,13 +113,13 @@ export function GlobalCommunityPulse({
 
   function handleSearchSubmit(event: FormEvent) {
     event.preventDefault();
-    const trimmed = searchText.trim();
-    const basePath = trimmed
-      ? localePath(locale, `/directory/${encodeURIComponent(trimmed)}`)
-      : localePath(locale, '/directory');
-    const url = selectedRole
-      ? `${basePath}?role=${encodeURIComponent(selectedRole)}`
-      : basePath;
+    const url = localePath(
+      locale,
+      buildDirectorySeoPath({
+        role: selectedRole,
+        query: searchText.trim(),
+      }),
+    );
     router.push(url);
   }
 
@@ -187,18 +216,17 @@ export function GlobalCommunityPulse({
               >
                 {dict.home.popularLabel}
               </span>
-              {POPULAR_SEARCHES.map((chip) => {
-                const chipHref = chip.query
-                  ? localePath(
-                      locale,
-                      `/directory/${encodeURIComponent(chip.query)}`,
-                    )
-                  : `${localePath(locale, '/directory')}?role=${encodeURIComponent(
-                      chip.role || '',
-                    )}`;
+              {popularSearches.map((chip) => {
+                const chipHref = localePath(
+                  locale,
+                  buildDirectorySeoPath({
+                    role: chip.role,
+                    query: chip.query,
+                  }),
+                );
                 return (
                   <Link
-                    key={chip.label}
+                    key={`${chip.label}-${chip.query || chip.role}`}
                     href={chipHref}
                     className="rounded-full border bg-white px-3 py-1 font-medium transition hover:border-[var(--cms-primary)] hover:text-[var(--cms-primary)]"
                     style={{ borderColor: 'var(--cms-border)' }}
@@ -225,7 +253,7 @@ export function GlobalCommunityPulse({
                   key={`${hub.city}-${hub.country}`}
                   href={localePath(
                     locale,
-                    `/directory/${encodeURIComponent(hub.city)}`,
+                    `/directory/${encodeURIComponent(hub.displayCity || hub.city)}`,
                   )}
                   className="inline-flex items-center gap-1.5 rounded-full border bg-slate-50/80 px-3 py-1 font-medium transition hover:border-[var(--cms-primary)] hover:bg-white"
                   style={{ borderColor: 'var(--cms-border)' }}
@@ -309,22 +337,36 @@ export function GlobalCommunityPulse({
                   <div>
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-center gap-3">
-                        {provider.avatarKey ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img
-                            src={`/avatars/${provider.avatarKey}.svg`}
-                            alt={provider.displayName}
-                            className="h-12 w-12 shrink-0 rounded-full border"
-                            style={{ borderColor: 'var(--cms-border)' }}
-                          />
-                        ) : (
-                          <div
-                            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-base font-bold text-white"
-                            style={{ backgroundColor: 'var(--cms-primary)' }}
-                          >
-                            {provider.displayName.slice(0, 1).toUpperCase()}
-                          </div>
-                        )}
+                        {(() => {
+                          const imgSrc = resolveProfileImageSrc(
+                            provider.avatarKey,
+                          );
+                          if (!imgSrc) {
+                            return (
+                              <div
+                                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-base font-bold text-white"
+                                style={{
+                                  backgroundColor: 'var(--cms-primary)',
+                                }}
+                              >
+                                {provider.displayName.slice(0, 1).toUpperCase()}
+                              </div>
+                            );
+                          }
+                          return (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img
+                              src={imgSrc}
+                              alt={provider.displayName}
+                              className={`shrink-0 border object-cover ${
+                                isCampusPhotoSrc(imgSrc)
+                                  ? 'h-12 w-16 rounded-xl'
+                                  : 'h-12 w-12 rounded-full'
+                              }`}
+                              style={{ borderColor: 'var(--cms-border)' }}
+                            />
+                          );
+                        })()}
                         <div>
                           <span
                             className="inline-block rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
@@ -398,17 +440,26 @@ export function GlobalCommunityPulse({
                         className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
                           provider.isVerifiedBadge
                             ? 'bg-emerald-50 text-emerald-800'
-                            : 'bg-slate-100 text-slate-700'
+                            : provider.listingSource ===
+                                'UNCLAIMED_PUBLIC_REFERENCE'
+                              ? 'bg-amber-50 text-amber-900 ring-1 ring-amber-200'
+                              : 'bg-slate-100 text-slate-700'
                         }`}
                       >
                         {provider.isVerifiedBadge
                           ? dict.home.adminCheckedBadge
-                          : dict.home.selfDeclaredBadge}
+                          : provider.listingSource ===
+                              'UNCLAIMED_PUBLIC_REFERENCE'
+                            ? 'Unclaimed · Public Reference'
+                            : dict.home.selfDeclaredBadge}
                       </span>
                     </div>
 
                     <Link
-                      href={localePath(locale, `/directory/${provider.id}`)}
+                      href={localePath(
+                        locale,
+                        `/directory/${provider.slug || provider.id}`,
+                      )}
                       className="text-xs font-bold hover:underline"
                       style={{ color: 'var(--cms-primary)' }}
                     >
@@ -471,7 +522,7 @@ export function GlobalCommunityPulse({
                       <Link
                         href={localePath(
                           locale,
-                          `/directory/${rev.providerId}`,
+                          `/directory/${rev.providerSlug || rev.providerId}`,
                         )}
                         className="mt-0.5 block font-medium hover:underline"
                         style={{ color: 'var(--cms-primary)' }}

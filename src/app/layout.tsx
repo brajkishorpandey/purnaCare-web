@@ -146,6 +146,7 @@ export default async function RootLayout({
           initialLocale={locale}
           serverSuggestedLocale={serverSuggested}
           initialDbUi={site.ui ?? null}
+          initialSite={site}
         >
           <LanguageSuggestionBanner />
           <SiteHeader site={site} />

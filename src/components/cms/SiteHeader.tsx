@@ -18,16 +18,65 @@ import {
 } from '@/components/i18n/LocaleProvider';
 import { BrandMark } from './BrandMark';
 
+function instantFallbackNavLabel(
+  targetHref: string,
+  rawLabel: string,
+  nav: ReturnType<typeof useLocale>['t']['nav'],
+): string | null {
+  const cleanPath = stripLocalePrefix(targetHref);
+  switch (cleanPath) {
+    case '/':
+      return nav.home;
+    case '/directory':
+      return nav.findCare;
+    case '/treatment-in-india':
+    case '/care-in-india':
+    case '/medical-tourism':
+      return nav.treatmentInIndia;
+    case '/services':
+      return /all/i.test(rawLabel) ? nav.allServices : nav.services;
+    case '/roles':
+      return nav.communityRoles;
+    case '/about':
+      return nav.about;
+    case '/how-it-works':
+      return nav.howItWorks;
+    case '/safety':
+      return nav.safety;
+    case '/faq':
+      return nav.faq;
+    case '/contact':
+      return nav.contact;
+    case '/terms':
+    case '/terms-of-service':
+      return nav.terms;
+    case '/privacy':
+    case '/privacy-policy':
+      return nav.privacy;
+    case '/auth/sign-up':
+      return nav.joinFree;
+    case '/auth/login':
+      return nav.signIn;
+    default:
+      return null;
+  }
+}
+
 function translateMenuLabel(
-  _href: string,
+  targetHref: string,
   dbLabel: string,
   nav: ReturnType<typeof useLocale>['t']['nav'],
+  isSiteLocalized: boolean,
 ): string {
   const cleaned = (dbLabel || '').trim();
+  if (!isSiteLocalized) {
+    const mapped = instantFallbackNavLabel(targetHref, cleaned, nav);
+    if (mapped) return mapped;
+  }
   if (cleaned) {
     return cleaned.replace(/Medical Tourism/gi, nav.treatmentInIndia);
   }
-  return nav.home;
+  return instantFallbackNavLabel(targetHref, cleaned, nav) || nav.home;
 }
 
 function normalizeNavHref(href: string): string {
@@ -54,6 +103,7 @@ function LanguageSwitcherDropdown() {
     const qs = searchParams.toString();
     const nextUrl = `${localePath(nextLocale, pathname)}${qs ? `?${qs}` : ''}`;
     router.push(nextUrl);
+    router.refresh();
   }
 
   return (
@@ -149,7 +199,14 @@ function LanguageSwitcherDropdown() {
 
 export function SiteHeader({ site }: { site: CmsSitePayload }) {
   const pathname = usePathname() || '/';
-  const { locale, t, href } = useLocale();
+  const {
+    locale,
+    t,
+    href,
+    site: contextSite,
+    isSiteLocalized,
+  } = useLocale();
+  const activeSite = contextSite ?? site;
   const [signedIn, setSignedIn] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
@@ -160,8 +217,8 @@ export function SiteHeader({ site }: { site: CmsSitePayload }) {
     setOpenDropdown(null);
   }, [pathname]);
 
-  const { settings } = site;
-  const headerItems: CmsMenuItem[] = site.menus.header;
+  const { settings } = activeSite;
+  const headerItems: CmsMenuItem[] = activeSite.menus.header;
 
   const cleanCurrent = stripLocalePrefix(pathname);
   function isActive(targetHref: string) {
@@ -339,6 +396,7 @@ export function SiteHeader({ site }: { site: CmsSitePayload }) {
                   targetHref,
                   item.label,
                   t.nav,
+                  isSiteLocalized,
                 );
                 return (
                   <div key={item.id}>
@@ -378,6 +436,7 @@ export function SiteHeader({ site }: { site: CmsSitePayload }) {
                                 childHref,
                                 child.label,
                                 t.nav,
+                                isSiteLocalized,
                               )}
                             </Link>
                           );
@@ -466,10 +525,15 @@ function DesktopMenuItem({
   onOpen: () => void;
   onClose: () => void;
 }) {
-  const { t, href } = useLocale();
+  const { t, href, isSiteLocalized } = useLocale();
   const hasChildren = item.children.length > 0;
   const targetHref = normalizeNavHref(item.href);
-  const label = translateMenuLabel(targetHref, item.label, t.nav);
+  const label = translateMenuLabel(
+    targetHref,
+    item.label,
+    t.nav,
+    isSiteLocalized,
+  );
 
   return (
     <div
@@ -544,7 +608,12 @@ function DesktopMenuItem({
                   rel={child.openInNewTab ? 'noopener noreferrer' : undefined}
                   className="block rounded-xl px-3.5 py-2.5 text-sm font-medium transition hover:bg-[var(--cms-tint)] hover:text-[var(--cms-primary-dark)]"
                 >
-                  {translateMenuLabel(childHref, child.label, t.nav)}
+                  {translateMenuLabel(
+                    childHref,
+                    child.label,
+                    t.nav,
+                    isSiteLocalized,
+                  )}
                 </Link>
               );
             })}
